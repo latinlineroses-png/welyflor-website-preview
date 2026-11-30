@@ -133,7 +133,7 @@
       var data = { form: f.getAttribute('data-subject') || 'Website', t: started };
       new FormData(f).forEach(function (v, k) { data[k] = v; });
       btn.disabled = true; btn.textContent = t('form.sending'); msg.className = 'form-msg full'; msg.textContent = '';
-      fetch('send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      fetch(((window.WF_I18N && window.WF_I18N.root) || '') + 'send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (r) {
           if (!r.ok) throw new Error(r.error || '');
@@ -159,7 +159,7 @@
       var a = document.createElement('a');
       a.className = 'var'; a.href = 'catalog.html#' + encodeURIComponent(v.name);
       a.innerHTML = '<img loading="lazy" alt=""><div><b></b><small></small></div>';
-      a.querySelector('img').src = v.img;
+      a.querySelector('img').src = ((window.WF_I18N && window.WF_I18N.root) || '') + v.img;
       a.querySelector('b').textContent = v.name;
       a._v = v;
       vars.appendChild(a);

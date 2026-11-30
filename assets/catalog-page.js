@@ -16,13 +16,18 @@
     b.addEventListener('click', function () { active = c; sw.querySelectorAll('.sw').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); });
     sw.appendChild(b);
   });
+  // Cards are pre-rendered in the HTML by tools/build-pages.py (crawlable names + images); build them only if missing.
+  var ROOT = (I && I.root) || '';
   var cards = CAT.map(function (v) {
-    var a = document.createElement('a');
-    a.className = 'var'; a.id = v.name; a.href = '#' + encodeURIComponent(v.name);
-    a.innerHTML = '<img loading="lazy" alt=""><div><b></b><small></small></div>';
-    a.querySelector('img').src = v.img;
-    a.querySelector('b').textContent = v.name;
-    grid.appendChild(a);
+    var a = document.getElementById(v.name);
+    if (!a || !grid.contains(a)) {
+      a = document.createElement('a');
+      a.className = 'var'; a.id = v.name; a.href = '#' + encodeURIComponent(v.name);
+      a.innerHTML = '<img loading="lazy" alt=""><div><b></b><small></small></div>';
+      a.querySelector('img').src = ROOT + v.img;
+      a.querySelector('b').textContent = v.name;
+      grid.appendChild(a);
+    }
     return { el: a, v: v };
   });
   function render() {
@@ -36,7 +41,7 @@
   }
   function texts() { // (re)labels in the current language
     sw.querySelectorAll('.sw').forEach(function (b) { b.querySelector('span').textContent = b._c === 'All' ? t('cat.all') : t('col.' + b._c); });
-    cards.forEach(function (c) { c.el.querySelector('img').alt = t('var.alt', { name: c.v.name }); c.el.querySelector('small').textContent = t('col.' + c.v.color); });
+    cards.forEach(function (c) { c.el.querySelector('img').alt = t('var.alt', { name: c.v.name }); var sm = c.el.querySelector('small'); sm.removeAttribute('data-i18n'); sm.textContent = t('col.' + c.v.color); });
     render();
   }
   q.addEventListener('input', render);

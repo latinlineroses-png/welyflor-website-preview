@@ -30,8 +30,8 @@ T.en = {
 
 T.nl = {
   'lang.label': 'Taal', 'lang.other': 'Overig', 'lang.otherAria': 'Andere talen',
-  'title.home': 'Welyflor — Premium rozen uit Ecuador, op voorraad in Miami, Amsterdam & Kraków',
-  'desc.home': 'Familiebedrijf en rozenkweker sinds 1995, met een eigen kwekerij van ruim 60 hectare in Ecuador. Bestel 24/7 premium rozen uit onze live voorraad in Miami (Noord-Amerika), Amsterdam (Europa) en Kraków (Polen), of laat ons elke bloem voor je inkopen.',
+  'title.home': 'Premium rozen uit Ecuador in Miami, Amsterdam & Kraków | Welyflor',
+  'desc.home': 'Familiebedrijf sinds 1995. Eigen kwekerij van 60+ ha in Ecuador, voorraad in Miami, Amsterdam en Kraków. Bestel 24/7 online of laat ons elke bloem sourcen.',
   'title.catalog': 'Rozencatalogus — Welyflor', 'desc.catalog': 'De volledige rozencatalogus van Welyflor: elk ras dat we kweken, per kleur. Live beschikbaarheid en prijzen in de webshops van Miami, Amsterdam en Kraków.',
   'title.krakow': 'Welyflor Kraków — verse rozen in Polen', 'desc.krakow': 'Welyflor Kraków: premium rozen uit Ecuador en ons partnerassortiment uit lokale voorraad, geleverd in heel Polen.',
   'title.privacy': 'Privacybeleid — Welyflor', 'desc.privacy': 'Hoe Welyflor B.V. persoonsgegevens verzamelt, gebruikt en beschermt, en wat je rechten zijn.',
@@ -120,8 +120,8 @@ T.nl = {
 
 T.pl = {
   'lang.label': 'Język', 'lang.other': 'Inne', 'lang.otherAria': 'Inne języki',
-  'title.home': 'Welyflor — róże premium z Ekwadoru, dostępne w magazynach w Miami, Amsterdamie i Krakowie',
-  'desc.home': 'Rodzinny producent róż od 1995 roku z własną plantacją o powierzchni ponad 60 hektarów w Ekwadorze. Zamawiaj róże premium 24/7 z bieżących stanów magazynowych w Miami (Ameryka Północna), Amsterdamie (Europa) i Krakowie (Polska) lub zleć nam zakup dowolnych kwiatów.',
+  'title.home': 'Róże premium z Ekwadoru – Miami, Amsterdam, Kraków | Welyflor',
+  'desc.home': 'Rodzinna firma od 1995 r. Własna plantacja 60+ ha w Ekwadorze, magazyny w Miami, Amsterdamie i Krakowie. Zamawiaj online 24/7 lub zleć nam dowolne kwiaty.',
   'title.catalog': 'Katalog róż — Welyflor', 'desc.catalog': 'Pełny katalog róż Welyflor: wszystkie odmiany, które uprawiamy, według koloru. Aktualna dostępność i ceny w sklepach internetowych w Miami, Amsterdamie i Krakowie.',
   'title.krakow': 'Welyflor Kraków — świeże róże w Polsce', 'desc.krakow': 'Welyflor Kraków: róże premium z Ekwadoru i asortyment naszych partnerów z lokalnego magazynu, z dostawą w całej Polsce.',
   'title.privacy': 'Polityka prywatności — Welyflor', 'desc.privacy': 'Jak Welyflor B.V. zbiera, wykorzystuje i chroni dane osobowe oraz jakie prawa Państwu przysługują.',
@@ -210,8 +210,8 @@ T.pl = {
 
 T.es = {
   'lang.label': 'Idioma', 'lang.other': 'Otros', 'lang.otherAria': 'Otros idiomas',
-  'title.home': 'Welyflor — Rosas premium de Ecuador, en stock en Miami, Ámsterdam y Kraków',
-  'desc.home': 'Productor familiar de rosas desde 1995, con una finca propia de más de 60 hectáreas en Ecuador. Pida rosas premium 24/7 desde nuestro inventario en vivo en Miami (Norteamérica), Ámsterdam (Europa) y Kraków (Polonia), o permítanos conseguir cualquier flor para usted.',
+  'title.home': 'Rosas premium de Ecuador en Miami, Ámsterdam y Kraków | Welyflor',
+  'desc.home': 'Empresa familiar desde 1995. Finca propia de más de 60 ha en Ecuador, stock en Miami, Ámsterdam y Kraków. Pida en línea 24/7 o pídanos cualquier flor.',
   'title.catalog': 'Catálogo de rosas — Welyflor', 'desc.catalog': 'El catálogo completo de rosas Welyflor: todas las variedades que cultivamos, por color. Disponibilidad y precios en vivo en las tiendas en línea de Miami, Ámsterdam y Kraków.',
   'title.krakow': 'Welyflor Kraków — rosas frescas en Polonia', 'desc.krakow': 'Welyflor Kraków: rosas premium de Ecuador y la gama de nuestros socios desde stock local, con entrega en toda Polonia.',
   'title.privacy': 'Política de privacidad — Welyflor', 'desc.privacy': 'Cómo Welyflor B.V. recopila, utiliza y protege los datos personales, y cuáles son sus derechos.',
@@ -300,8 +300,8 @@ T.es = {
 
 T.de = {
   'lang.label': 'Sprache', 'lang.other': 'Andere', 'lang.otherAria': 'Weitere Sprachen',
-  'title.home': 'Welyflor — Premium-Rosen aus Ecuador, auf Lager in Miami, Amsterdam & Kraków',
-  'desc.home': 'Familienunternehmen und Rosenproduzent seit 1995 mit eigener Farm von über 60 Hektar in Ecuador. Bestellen Sie Premium-Rosen rund um die Uhr aus unserem Live-Bestand in Miami (Nordamerika), Amsterdam (Europa) und Kraków (Polen) – oder lassen Sie uns jede Blume für Sie beschaffen.',
+  'title.home': 'Premium-Rosen aus Ecuador in Miami, Amsterdam & Kraków | Welyflor',
+  'desc.home': 'Familienunternehmen seit 1995. Eigene Farm mit 60+ ha in Ecuador, Lager in Miami, Amsterdam und Kraków. Rund um die Uhr online bestellen oder Blumen anfragen.',
   'title.catalog': 'Rosenkatalog — Welyflor', 'desc.catalog': 'Der komplette Welyflor-Rosenkatalog: alle Sorten, die wir anbauen, nach Farbe. Live-Verfügbarkeit und Preise in den Webshops Miami, Amsterdam und Kraków.',
   'title.krakow': 'Welyflor Kraków — frische Rosen in Polen', 'desc.krakow': 'Welyflor Kraków: Premium-Rosen aus Ecuador und das Sortiment unserer Partner aus lokalem Bestand, geliefert in ganz Polen.',
   'title.privacy': 'Datenschutzerklärung — Welyflor', 'desc.privacy': 'Wie Welyflor B.V. personenbezogene Daten erhebt, nutzt und schützt und welche Rechte Sie haben.',
@@ -390,8 +390,8 @@ T.de = {
 
 T.fr = {
   'lang.label': 'Langue', 'lang.other': 'Autres', 'lang.otherAria': 'Autres langues',
-  'title.home': 'Welyflor — Roses premium d’Équateur, en stock à Miami, Amsterdam et Kraków',
-  'desc.home': 'Producteur familial de roses depuis 1995, avec une ferme de plus de 60 hectares en Équateur. Commandez des roses premium 24h/24 et 7j/7 depuis notre stock en temps réel à Miami (Amérique du Nord), Amsterdam (Europe) et Kraków (Pologne), ou confiez-nous la recherche de n’importe quelle fleur.',
+  'title.home': 'Roses premium d’Équateur à Miami, Amsterdam et Kraków | Welyflor',
+  'desc.home': 'Entreprise familiale depuis 1995. Ferme de 60+ ha en Équateur, stock à Miami, Amsterdam et Kraków. Commandez en ligne 24h/24 ou demandez-nous toute fleur.',
   'title.catalog': 'Catalogue de roses — Welyflor', 'desc.catalog': 'Le catalogue complet des roses Welyflor : toutes les variétés que nous cultivons, par couleur. Disponibilités et prix en temps réel dans les boutiques en ligne de Miami, Amsterdam et Kraków.',
   'title.krakow': 'Welyflor Kraków — roses fraîches en Pologne', 'desc.krakow': 'Welyflor Kraków : roses premium d’Équateur et la gamme de nos partenaires en stock local, livrées dans toute la Pologne.',
   'title.privacy': 'Politique de confidentialité — Welyflor', 'desc.privacy': 'Comment Welyflor B.V. collecte, utilise et protège les données personnelles, et quels sont vos droits.',
@@ -480,8 +480,8 @@ T.fr = {
 
 T.it = {
   'lang.label': 'Lingua', 'lang.other': 'Altre', 'lang.otherAria': 'Altre lingue',
-  'title.home': 'Welyflor — Rose premium dall’Ecuador, disponibili a Miami, Amsterdam e Kraków',
-  'desc.home': 'Produttore di rose a conduzione familiare dal 1995, con una propria azienda agricola di oltre 60 ettari in Ecuador. Ordinate rose premium 24/7 dal nostro stock in tempo reale a Miami (Nord America), Amsterdam (Europa) e Kraków (Polonia), oppure affidateci la ricerca di qualsiasi fiore.',
+  'title.home': 'Rose premium dall’Ecuador a Miami, Amsterdam e Kraków | Welyflor',
+  'desc.home': 'Azienda di famiglia dal 1995. Azienda agricola di oltre 60 ha in Ecuador, stock a Miami, Amsterdam e Kraków. Ordina online 24/7 o chiedici qualsiasi fiore.',
   'title.catalog': 'Catalogo rose — Welyflor', 'desc.catalog': 'Il catalogo completo delle rose Welyflor: tutte le varietà che coltiviamo, per colore. Disponibilità e prezzi in tempo reale nei negozi online di Miami, Amsterdam e Kraków.',
   'title.krakow': 'Welyflor Kraków — rose fresche in Polonia', 'desc.krakow': 'Welyflor Kraków: rose premium dall’Ecuador e la gamma dei nostri partner da stock locale, con consegna in tutta la Polonia.',
   'title.privacy': 'Informativa sulla privacy — Welyflor', 'desc.privacy': 'Come Welyflor B.V. raccoglie, utilizza e protegge i dati personali e quali sono i vostri diritti.',
@@ -576,6 +576,13 @@ var LANGS = MAIN.concat(Object.keys(OTHER));
 var GEO_LANG = { PL: 'pl', EC: 'es' }; // owner 2026-11-30: Polish IP -> Polish, Ecuador -> Spanish, everyone else English
 var KEY = 'wf-lang', GEO_KEY = 'wf-geo';
 var root = document.documentElement;
+// SEO (2026-12-01): every language is a real static page (/, /nl/, /pl/, /de/, /fr/, /es/, /it/) built by tools/prerender.mjs.
+// <html lang> = the page's language, data-root = path to the site root ('' or '../'), data-path = this page's file name.
+var ROOT = root.getAttribute('data-root') || '', PATH = root.getAttribute('data-path') || 'index.html';
+var PAGE_LANG = (root.getAttribute('lang') || 'en').slice(0, 2);
+var BOT = /bot|crawl|spider|slurp|lighthouse|bingpreview|facebookexternalhit|embedly|whatsapp|linkedin/i.test(navigator.userAgent || '') || navigator.webdriver;
+function urlFor(l) { var p = PATH === 'index.html' ? '' : PATH; return ROOT + (l === 'en' ? '' : l + '/') + p + (location.hash || ''); }
+function go(l) { if (l === PAGE_LANG) return false; try { location.replace(urlFor(l)); return true; } catch (e) { return false; } }
 var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
 var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; };
 var qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
@@ -673,33 +680,33 @@ function apply() {
 }
 function whenReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
 function setLang(l) { lang = valid(l) ? l : 'en'; root.lang = lang; whenReady(apply); }
-function choose(l) { ls(KEY, l); setLang(l); }
+function choose(l) { ls(KEY, l); if (!go(l)) setLang(l); }
 function fireGeo() { try { document.dispatchEvent(new CustomEvent('wf:geo', { detail: { country: country } })); } catch (e) {} }
 
 window.WF_I18N = {
   get lang() { return lang; }, get country() { return country; }, langs: LANGS,
-  t: t, set: choose,
+  t: t, set: choose, root: ROOT,
   add: function (dict) { Object.keys(dict).forEach(function (l) { T[l] = T[l] || {}; Object.keys(dict[l]).forEach(function (k) { T[l][k] = dict[l][k]; }); }); if (applied) apply(); },
   missing: function (l) { var out = []; document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (!has(l, k) && out.indexOf(k) < 0) out.push(k); }); return out; },
   dict: T
 };
 
-// Language: 1. ?lang  2. stored choice  3. country (geo.php, cached per browser session)  4. English
-if (pick) setLang(pick);
-else if (country) setLang(GEO_LANG[country] || 'en');
+// Language = the page's own language (static page per language). Only the English pages redirect a visitor:
+// 1. ?lang=xx  2. the visitor's earlier choice  3. country (geo.php: PL -> /pl/, EC -> /es/). Crawlers are never redirected.
+setLang(PAGE_LANG);
+var want = valid(qLang) ? qLang : (!qGeo && valid(ls(KEY)) ? ls(KEY) : null);
+if (want && want !== PAGE_LANG && !BOT && (PAGE_LANG === 'en' || valid(qLang))) go(want);
+var geoRedirect = PAGE_LANG === 'en' && !want && !BOT;
+if (geoRedirect && !country) root.classList.add('i18n-wait'); else reveal();
+var onCountry = function () { fireGeo(); if (geoRedirect && GEO_LANG[country] && go(GEO_LANG[country])) return; reveal(); };
 if (!country) {
   var done = false;
-  var finish = function (c) {
-    if (done) return; done = true; country = cc(c);
-    if (country) ss(GEO_KEY, country);
-    if (!pick) setLang(GEO_LANG[country] || 'en');
-    fireGeo();
-  };
-  setTimeout(function () { if (!done) { if (!pick) setLang('en'); } }, 1200); // slow geo: show English, switch if it still arrives
+  var finish = function (c) { if (done) return; done = true; country = cc(c); if (country) ss(GEO_KEY, country); onCountry(); };
+  setTimeout(function () { if (!done) reveal(); }, 1200); // slow geo: show the page, still redirect if it arrives
   try {
-    fetch('geo.php', { cache: 'no-store', headers: { Accept: 'application/json' } })
+    fetch(ROOT + 'geo.php', { cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { finish(j && j.country); }, function () { finish(null); });
   } catch (e) { finish(null); }
-} else whenReady(fireGeo);
+} else whenReady(onCountry);
 })();

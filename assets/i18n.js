@@ -590,6 +590,18 @@ var valid = function (l) { return LANGS.indexOf(l) >= 0; };
 var cc = function (c) { c = String(c || '').toUpperCase(); return /^[A-Z]{2}$/.test(c) && c !== 'XX' ? c : null; };
 
 var lang = 'en', country = null, applied = false;
+// Kraków only for visitors from Poland (owner 2026-12-01): <html data-krakow="off"> in every page; on when the visitor's
+// country is PL (geo.php) or for a preview (?krakow=1, remembered for the tab; ?krakow=0 ends it). Everyone else sees
+// FOB Quito, Amsterdam and Miami only; sentences naming all hubs drop Kraków (nk).
+function krkOn() { return root.getAttribute('data-krakow') === 'on'; }
+function nk(v) { return krkOn() || v == null ? v : String(v).replace(/Miami, ([^,\s<]+) (and|en|i|y|und|et|e) (Kraków|Krakowie)/g, 'Miami $2 $1').replace(/Miami, Amsterdam, Kraków/g, 'Miami, Amsterdam'); }
+function setKrakow() {
+  var q = qs.get('krakow'); if (q === '1') ss('krakow', '1'); if (q === '0') { try { sessionStorage.removeItem('krakow'); } catch (e) {} }
+  var on = country === 'PL' || ss('krakow') === '1', was = krkOn();
+  root.setAttribute('data-krakow', on ? 'on' : 'off');
+  whenReady(function () { document.querySelectorAll('option.krakow').forEach(function (o) { o.hidden = !on; o.disabled = !on; }); });
+  if (applied && was !== on) apply();
+}
 var qLang = String(qs.get('lang') || '').toLowerCase();
 var qGeo = cc(qs.get('geo')); // test override: ?geo=PL / ?geo=EC (ignores a stored choice)
 var pick = null;
@@ -606,7 +618,7 @@ var reveal = function () { root.classList.remove('i18n-wait'); };
 setTimeout(reveal, 1500);
 
 function fill(s, v) { return v ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : s; }
-function t(k, v) { var d = T[lang] || {}; return fill(d[k] != null ? d[k] : (T.en[k] != null ? T.en[k] : k), v); }
+function t(k, v) { var d = T[lang] || {}; return nk(fill(d[k] != null ? d[k] : (T.en[k] != null ? T.en[k] : k), v)); }
 function has(l, k) { return !!(T[l] && T[l][k] != null); }
 
 var FLAGS = {
@@ -655,7 +667,7 @@ function apply() {
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     if (el.__en === undefined) el.__en = el.innerHTML;
     var k = el.getAttribute('data-i18n');
-    var v = lang === 'en' || !has(lang, k) ? el.__en : T[lang][k];
+    var v = nk(lang === 'en' || !has(lang, k) ? el.__en : T[lang][k]);
     if (el.innerHTML !== v) el.innerHTML = v;
   });
   document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
@@ -664,15 +676,15 @@ function apply() {
       var i = pair.indexOf(':'); if (i < 0) return;
       var a = pair.slice(0, i).trim(), k = pair.slice(i + 1).trim();
       if (el.__enAttr[a] === undefined) el.__enAttr[a] = el.getAttribute(a) || '';
-      el.setAttribute(a, lang === 'en' || !has(lang, k) ? el.__enAttr[a] : T[lang][k]);
+      el.setAttribute(a, nk(lang === 'en' || !has(lang, k) ? el.__enAttr[a] : T[lang][k]));
     });
   });
   var page = document.body && document.body.getAttribute('data-page');
   var md = document.querySelector('meta[name="description"]');
   if (orig.title === null) { orig.title = document.title; orig.desc = md ? md.getAttribute('content') : ''; }
   if (page) {
-    document.title = lang !== 'en' && has(lang, 'title.' + page) ? T[lang]['title.' + page] : orig.title;
-    if (md) md.setAttribute('content', lang !== 'en' && has(lang, 'desc.' + page) ? T[lang]['desc.' + page] : orig.desc);
+    document.title = nk(lang !== 'en' && has(lang, 'title.' + page) ? T[lang]['title.' + page] : orig.title);
+    if (md) md.setAttribute('content', nk(lang !== 'en' && has(lang, 'desc.' + page) ? T[lang]['desc.' + page] : orig.desc));
   }
   updateSwitchers();
   reveal();
@@ -693,12 +705,13 @@ window.WF_I18N = {
 
 // Language = the page's own language (static page per language). Only the English pages redirect a visitor:
 // 1. ?lang=xx  2. the visitor's earlier choice  3. country (geo.php: PL -> /pl/, EC -> /es/). Crawlers are never redirected.
+setKrakow();
 setLang(PAGE_LANG);
 var want = valid(qLang) ? qLang : (!qGeo && valid(ls(KEY)) ? ls(KEY) : null);
 if (want && want !== PAGE_LANG && !BOT && (PAGE_LANG === 'en' || valid(qLang))) go(want);
 var geoRedirect = PAGE_LANG === 'en' && !want && !BOT;
 if (geoRedirect && !country) root.classList.add('i18n-wait'); else reveal();
-var onCountry = function () { fireGeo(); if (geoRedirect && GEO_LANG[country] && go(GEO_LANG[country])) return; reveal(); };
+var onCountry = function () { setKrakow(); fireGeo(); if (geoRedirect && GEO_LANG[country] && go(GEO_LANG[country])) return; reveal(); };
 if (!country) {
   var done = false;
   var finish = function (c) { if (done) return; done = true; country = cc(c); if (country) ss(GEO_KEY, country); onCountry(); };

@@ -12,14 +12,7 @@
     if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
   });
 
-  // Kraków is hidden for now. To launch: set data-krakow="on" on <html> in every page.
-  // Preview while hidden: add ?krakow=1 to the URL (remembered for this browser tab).
-  try {
-    var q = new URLSearchParams(location.search).get('krakow');
-    if (q === '1') sessionStorage.setItem('krakow', '1');
-    if (q === '0') sessionStorage.removeItem('krakow');
-    if (sessionStorage.getItem('krakow') === '1') root.setAttribute('data-krakow', 'on');
-  } catch (e) {}
+  // Kraków: shown only to visitors from Poland (owner 2026-12-01), switched in assets/i18n.js setKrakow (preview: ?krakow=1).
   function hubTexts() {
     var on = root.getAttribute('data-krakow') === 'on';
     document.querySelectorAll('.hubcount').forEach(function (el) { el.textContent = t(on ? 'strip.hubs3' : 'strip.hubs2'); });

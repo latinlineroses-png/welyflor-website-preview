@@ -78,6 +78,10 @@
           <span class="ic" style="background:var(--trade)">BOX</span>
           <span><b>Welyflor Trade</b><small data-i18n="om.trade">Acquisto a scatola · FOB Quito o Amsterdam</small></span><span>↗</span>
         </a>
+        <a href="#bunch-box" role="menuitem">
+          <span class="ic" style="background:var(--plum)">BXB</span>
+          <span><b>Bunch × Box</b><small data-i18n="om.bxb">Accesso per i fioristi collegati</small></span><span>→</span>
+        </a>
         <a class="krakow" href="krakow.html" role="menuitem">
           <span class="ic" style="background:var(--krk)">KRK</span>
           <span><b data-i18n="shop.krk">Negozio Kraków</b><small data-i18n="om.krk">Polonia · stock a Kraków</small></span><span>→</span>
@@ -270,6 +274,45 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ BUNCH × BOX (florists of partner wholesalers, owner 2026-12-12) ============ -->
+<section class="sec bxb" id="bunch-box">
+  <div class="wrap">
+    <article class="hub rv" style="--c:var(--plum)">
+      <div class="hub__img bxb__pics">
+        <span class="badge"><i></i>Bunch × Box</span>
+        <!-- BXB PHOTO: box design (owner will supply; set style="background-image:url(../assets/img/bxb-box.jpg)" and remove the svg) -->
+        <div class="bxb__ph bxb__ph--main" role="img" aria-label="Design della scatola Bunch × Box" data-i18n-attr="aria-label:bxb.ph1">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 22l24-10 24 10-24 10z"></path><path d="M8 22v22l24 10 24-10V22"></path><path d="M32 32v22"></path><path d="M20 17l24 10v8"></path></svg>
+        </div>
+        <!-- BXB PHOTO: bunches in the box / florist (owner will supply) -->
+        <div class="bxb__ph" role="img" aria-label="Rose Bunch × Box" data-i18n-attr="aria-label:bxb.ph2">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 30c-6 0-10-4-10-10 4 0 6 1 7 3 0-4 1-7 3-9 2 2 3 5 3 9 1-2 3-3 7-3 0 6-4 10-10 10z"></path><path d="M32 30v24"></path><path d="M32 44c-4-1-7-4-8-8 4 0 7 2 8 5"></path><path d="M32 40c4-1 7-4 8-8-4 0-7 2-8 5"></path></svg>
+        </div>
+        <!-- BXB PHOTO: box design detail / label (owner will supply) -->
+        <div class="bxb__ph" role="img" aria-label="Design della scatola Bunch × Box" data-i18n-attr="aria-label:bxb.ph1">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="3"></rect><path d="M10 28h44M22 18v10M42 18v10"></path><path d="M18 38h12M18 43h8"></path></svg>
+        </div>
+      </div>
+      <div class="hub__body">
+        <p class="eyebrow" data-i18n="bxb.eyebrow">Bunch × Box · Con i nostri grossisti partner</p>
+        <h3 data-i18n="bxb.h3">I fioristi compongono la propria scatola, <em>direttamente dalla nostra azienda agricola.</em></h3>
+        <p class="lead" data-i18n="bxb.lead">Collaboriamo con grossisti partner e diamo ai loro fioristi accesso diretto al nostro inventario. I fioristi preselezionano e compongono ogni scatola secondo le proprie esigenze di varietà e lunghezze. Il risultato è un processo rapido e senza intoppi, proprio ciò di cui hanno bisogno i fiori freschi.</p>
+        <ul class="ticks">
+          <li data-i18n="bxb.l1">Scatole da 4 mazzi × 25 steli, varietà e lunghezze combinabili a piacere</li>
+          <li data-i18n="bxb.l2">I fiori arrivano idratati, come con Arrive Alive, powered by Chrysal</li>
+          <li data-i18n="bxb.l3">Giorni di consegna stabiliti dal vostro grossista</li>
+          <li data-i18n="bxb.l4">Ordini fissi e ordini stagionali</li>
+        </ul>
+        <div class="hub__cta">
+          <!-- TODO: Bunch × Box login URL (Welyflor Trade /bxb/) -->
+          <a class="btn" id="bxb-login" href="#bxb-login"><span data-i18n="bxb.login">Accedete a Bunch × Box</span> <span class="arr">↗</span></a>
+        </div>
+        <p class="bxb__whs"><span data-i18n="bxb.whs"><b>Siete un grossista?</b> Offrite anche ai vostri fioristi l’inventario della nostra azienda agricola. Contattate il nostro team.</span> <a class="link" href="#contact"><span data-i18n="bxb.partner">Diventate partner</span></a></p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -499,6 +542,7 @@
           <li><a href="https://eshops.kometsales.com/453081" target="_blank" rel="noopener"><span data-i18n="shop.mia">Negozio Miami</span> ↗</a></li>
           <li><a href="https://webshop.welyflor.com/Florishop/Account/Login?returnUrl=%2fFlorishop%2f" target="_blank" rel="noopener"><span data-i18n="shop.ams">Negozio Amsterdam</span> ↗</a></li>
           <li><a href="#welyflor-trade" data-shop="trade"><span data-i18n="ftr.trade">Welyflor Trade (scatole)</span> ↗</a></li>
+          <li><a href="#bunch-box">Bunch × Box</a></li>
           <li class="krakow"><a href="krakow.html" data-i18n="shop.krk">Negozio Kraków</a></li>
           <li><a href="#sourcing" data-i18n="shop.src">Sourcing su richiesta</a></li>
         </ul>

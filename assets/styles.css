@@ -445,6 +445,7 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .bxb__ph--main { grid-row: span 2; }
 .bxb__ph svg { width: 34%; max-width: 96px; height: auto; }
 .bxb__ph[style*="background-image"] svg { display: none; }
+.bxb__promise { font-weight: 600; font-size: 18px; color: var(--plum); margin: 4px 0 18px; }
 .bxb__whs { font-size: 15px; color: var(--ink-2); padding-top: 16px; border-top: 1px solid var(--line); }
 .bxb__whs .link { margin-left: 4px; color: var(--plum); }
 @media (max-width: 860px) { .bxb__pics { min-height: 340px; } }

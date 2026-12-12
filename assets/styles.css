@@ -449,3 +449,16 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .bxb__whs { font-size: 15px; color: var(--ink-2); padding-top: 16px; border-top: 1px solid var(--line); }
 .bxb__whs .link { margin-left: 4px; color: var(--plum); }
 @media (max-width: 860px) { .bxb__pics { min-height: 340px; } }
+
+/* catalog page (owner 2026-12-13): smaller photos, clear names */
+.cat-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.cat-grid .var { display: flex; flex-direction: column; border-radius: 14px; }
+.cat-grid .var:hover { transform: translateY(-2px); }
+.cat-grid .var img { aspect-ratio: 1 / 1; height: auto; width: 100%; object-fit: cover; }
+.cat-grid .var:hover img { transform: none; }
+.cat-grid .var div { display: block; padding: 10px 12px 12px; }
+.cat-grid .var b { display: block; font: 700 16px/1.25 var(--sans, system-ui, sans-serif); color: var(--ink); letter-spacing: 0; }
+.cat-grid .var .vmeta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; }
+.cat-grid .var .vmeta small { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.cat-grid .var .vmeta em { font-style: normal; font-size: 13px; color: var(--ink-2, #555); white-space: nowrap; }
+@media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .cat-grid .var b { font-size: 15px; } .cat-grid .var div { padding: 8px 10px 10px; } }

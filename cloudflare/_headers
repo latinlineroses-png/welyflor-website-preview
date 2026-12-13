@@ -28,3 +28,6 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+# optional test hostname on the real zone before the cutover (see PHASE-2-WEBSITE-READINESS.md)
+https://new.welyflor.com/*
+  X-Robots-Tag: noindex, nofollow

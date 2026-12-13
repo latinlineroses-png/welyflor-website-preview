@@ -462,3 +462,8 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .cat-grid .var .vmeta small { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
 .cat-grid .var .vmeta em { font-style: normal; font-size: 13px; color: var(--ink-2, #555); white-space: nowrap; }
 @media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .cat-grid .var b { font-size: 15px; } .cat-grid .var div { padding: 8px 10px 10px; } }
+/* Trade lane 04 links to the Bunch × Box section (owner 2026-12-13) */
+.lane--bxb { display: block; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--gold); transition: background .2s; }
+.lane--bxb:hover, .lane--bxb:focus-visible { background: rgba(255,255,255,.13); }
+.lane--bxb .link { color: var(--gold); font-weight: 700; font-size: 14px; }
+.lane--bxb .link::after { content: " →"; }

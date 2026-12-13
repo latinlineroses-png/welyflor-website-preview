@@ -326,7 +326,7 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/pink-mondial.jpg"
  },
  {
-  "name": "Ohara",
+  "name": "Pink Ohara",
   "color": "Pink",
   "img": "assets/img/catalog/pink-ohara.jpg"
  },

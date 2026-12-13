@@ -176,7 +176,7 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/freedom.jpg"
  },
  {
-  "name": "Frutteto",
+  "name": "Frutetto",
   "color": "Bicolor",
   "img": "assets/img/catalog/frutteto.jpg"
  },
@@ -326,7 +326,7 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/pink-mondial.jpg"
  },
  {
-  "name": "Pink Ohara",
+  "name": "Ohara",
   "color": "Pink",
   "img": "assets/img/catalog/pink-ohara.jpg"
  },

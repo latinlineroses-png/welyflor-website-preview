@@ -6,16 +6,6 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/absolut-in-pink.jpg"
  },
  {
-  "name": "Akito",
-  "color": "White",
-  "img": "assets/img/catalog/akito.jpg"
- },
- {
-  "name": "Aloha",
-  "color": "Orange",
-  "img": "assets/img/catalog/aloha.jpg"
- },
- {
   "name": "Altamira",
   "color": "Red",
   "img": "assets/img/catalog/altamira.jpg"
@@ -26,14 +16,9 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/amnesia.jpg"
  },
  {
-  "name": "Amsterdam",
-  "color": "Coral",
-  "img": "assets/img/catalog/amsterdam.jpg"
- },
- {
-  "name": "Art Rose",
-  "color": "Bicolor",
-  "img": "assets/img/catalog/art-rose.jpg"
+  "name": "Babaloo",
+  "color": "Pink",
+  "img": "assets/img/catalog/babaloo.jpg"
  },
  {
   "name": "Be Sweet",
@@ -54,11 +39,6 @@ window.WELYFLOR_CATALOG = [
   "name": "Blueberry",
   "color": "Lavender",
   "img": "assets/img/catalog/blueberry.jpg"
- },
- {
-  "name": "Brave",
-  "color": "Hot Pink",
-  "img": "assets/img/catalog/brave.jpg"
  },
  {
   "name": "Breathless",
@@ -101,16 +81,6 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/carrousel.jpg"
  },
  {
-  "name": "Cayenne",
-  "color": "Orange",
-  "img": "assets/img/catalog/cayenne.jpg"
- },
- {
-  "name": "Cherry Brandy",
-  "color": "Bicolor",
-  "img": "assets/img/catalog/cherry-brandy.jpg"
- },
- {
   "name": "Cherry O!",
   "color": "Hot Pink",
   "img": "assets/img/catalog/cherry-o.jpg"
@@ -131,9 +101,9 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/coral-reef.jpg"
  },
  {
-  "name": "Cotton Candy",
-  "color": "Hot Pink",
-  "img": "assets/img/catalog/cotton-candy.jpg"
+  "name": "Cotton X-Pression",
+  "color": "Cream",
+  "img": "assets/img/catalog/cotton-x-pression.jpg"
  },
  {
   "name": "Country Blues",
@@ -141,14 +111,19 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/country-blues.jpg"
  },
  {
+  "name": "Country Candy",
+  "color": "Bicolor",
+  "img": "assets/img/catalog/country-candy.jpg"
+ },
+ {
   "name": "Crazy Diamond",
   "color": "Bicolor",
   "img": "assets/img/catalog/crazy-diamond.jpg"
  },
  {
-  "name": "Cream Carpediem",
+  "name": "Cream Shimmer",
   "color": "Cream",
-  "img": "assets/img/catalog/cream-carpediem.jpg"
+  "img": "assets/img/catalog/cream-shimmer.jpg"
  },
  {
   "name": "Deep Purple",
@@ -159,6 +134,11 @@ window.WELYFLOR_CATALOG = [
   "name": "Dinamic",
   "color": "Green",
   "img": "assets/img/catalog/dinamic.jpg"
+ },
+ {
+  "name": "Dragonfly",
+  "color": "Coral",
+  "img": "assets/img/catalog/dragonfly.jpg"
  },
  {
   "name": "Eskimo",
@@ -181,9 +161,9 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/faith.jpg"
  },
  {
-  "name": "Finally",
-  "color": "Red",
-  "img": "assets/img/catalog/finally.jpg"
+  "name": "Fascination",
+  "color": "Peach",
+  "img": "assets/img/catalog/fascination.jpg"
  },
  {
   "name": "Free Spirit",
@@ -201,24 +181,9 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/frutteto.jpg"
  },
  {
-  "name": "Garden Spirit",
-  "color": "Cream",
-  "img": "assets/img/catalog/garden-spirit.jpg"
- },
- {
-  "name": "Goldfinch",
-  "color": "Yellow",
-  "img": "assets/img/catalog/goldfinch.jpg"
- },
- {
-  "name": "Green Tea",
-  "color": "Green",
-  "img": "assets/img/catalog/green-tea.jpg"
- },
- {
-  "name": "Hard Rock",
-  "color": "Coral",
-  "img": "assets/img/catalog/hard-rock.jpg"
+  "name": "Hermosa",
+  "color": "Pink",
+  "img": "assets/img/catalog/hermosa.jpg"
  },
  {
   "name": "High Exotic",
@@ -244,6 +209,11 @@ window.WELYFLOR_CATALOG = [
   "name": "Jessica",
   "color": "Light Pink",
   "img": "assets/img/catalog/jessica.jpg"
+ },
+ {
+  "name": "Journey",
+  "color": "Bicolor",
+  "img": "assets/img/catalog/journey.jpg"
  },
  {
   "name": "Kahala",
@@ -276,6 +246,16 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/mandala.jpg"
  },
  {
+  "name": "Mandarin X-Pression",
+  "color": "Coral",
+  "img": "assets/img/catalog/mandarin-x-pression.jpg"
+ },
+ {
+  "name": "Melon X-Pression",
+  "color": "Peach",
+  "img": "assets/img/catalog/melon-x-pression.jpg"
+ },
+ {
   "name": "Mondial",
   "color": "White",
   "img": "assets/img/catalog/mondial.jpg"
@@ -291,14 +271,9 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/mother-of-pearl.jpg"
  },
  {
-  "name": "Nena",
-  "color": "Light Pink",
-  "img": "assets/img/catalog/nena.jpg"
- },
- {
-  "name": "Newflash",
+  "name": "Newsflash",
   "color": "Bicolor",
-  "img": "assets/img/catalog/newflash.jpg"
+  "img": "assets/img/catalog/newsflash.jpg"
  },
  {
   "name": "Nina",
@@ -366,6 +341,11 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/playa-blanca.jpg"
  },
  {
+  "name": "Pomorosa",
+  "color": "Light Pink",
+  "img": "assets/img/catalog/pomorosa.jpg"
+ },
+ {
   "name": "Princess Crown",
   "color": "Peach",
   "img": "assets/img/catalog/princess-crown.jpg"
@@ -384,11 +364,6 @@ window.WELYFLOR_CATALOG = [
   "name": "Purple Moon",
   "color": "Lavender",
   "img": "assets/img/catalog/purple-moon.jpg"
- },
- {
-  "name": "Queen of Pearl",
-  "color": "Cream",
-  "img": "assets/img/catalog/queen-of-pearl.jpg"
  },
  {
   "name": "Queens Crown",
@@ -411,16 +386,6 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/saga.jpg"
  },
  {
-  "name": "Sandy",
-  "color": "Sand",
-  "img": "assets/img/catalog/sandy.jpg"
- },
- {
-  "name": "Scandal",
-  "color": "Pink",
-  "img": "assets/img/catalog/scandal.jpg"
- },
- {
   "name": "Secret Garden",
   "color": "Light Pink",
   "img": "assets/img/catalog/secret-garden.jpg"
@@ -429,11 +394,6 @@ window.WELYFLOR_CATALOG = [
   "name": "Shimmer",
   "color": "Peach",
   "img": "assets/img/catalog/shimmer.jpg"
- },
- {
-  "name": "Shogun",
-  "color": "Lavender",
-  "img": "assets/img/catalog/shogun.jpg"
  },
  {
   "name": "Silantoi",
@@ -454,6 +414,11 @@ window.WELYFLOR_CATALOG = [
   "name": "Stardust",
   "color": "Yellow",
   "img": "assets/img/catalog/stardust.jpg"
+ },
+ {
+  "name": "Sunny Days",
+  "color": "Yellow",
+  "img": "assets/img/catalog/sunny-days.jpg"
  },
  {
   "name": "Supergreen",
@@ -486,11 +451,6 @@ window.WELYFLOR_CATALOG = [
   "img": "assets/img/catalog/tara.jpg"
  },
  {
-  "name": "Taxo",
-  "color": "Orange",
-  "img": "assets/img/catalog/taxo.jpg"
- },
- {
   "name": "Tibet",
   "color": "White",
   "img": "assets/img/catalog/tibet.jpg"
@@ -499,6 +459,11 @@ window.WELYFLOR_CATALOG = [
   "name": "Tiffany",
   "color": "Peach",
   "img": "assets/img/catalog/tiffany.jpg"
+ },
+ {
+  "name": "Tina",
+  "color": "Hot Pink",
+  "img": "assets/img/catalog/tina.jpg"
  },
  {
   "name": "Topaz",
@@ -524,11 +489,6 @@ window.WELYFLOR_CATALOG = [
   "name": "White Ohara",
   "color": "White",
   "img": "assets/img/catalog/white-ohara.jpg"
- },
- {
-  "name": "White Shimmer",
-  "color": "Cream",
-  "img": "assets/img/catalog/white-shimmer.jpg"
  },
  {
   "name": "Wild Spirit",

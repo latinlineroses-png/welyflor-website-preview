@@ -23,7 +23,7 @@
     if (!a || !grid.contains(a)) {
       a = document.createElement('a');
       a.className = 'var'; a.id = v.name; a.href = '#' + encodeURIComponent(v.name);
-      a.innerHTML = '<img loading="lazy" alt=""><div><b></b><small></small></div>';
+      a.innerHTML = '<img loading="lazy" alt=""><div><b></b><span class="vmeta"><small></small><em></em></span></div>';
       a.querySelector('img').src = ROOT + v.img;
       a.querySelector('b').textContent = v.name;
       grid.appendChild(a);

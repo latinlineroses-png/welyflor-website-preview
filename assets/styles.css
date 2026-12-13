@@ -467,3 +467,6 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .lane--bxb:hover, .lane--bxb:focus-visible { background: rgba(255,255,255,.13); }
 .lane--bxb .link { color: var(--gold); font-weight: 700; font-size: 14px; }
 .lane--bxb .link::after { content: " →"; }
+/* Bunch × Box: one screenshot of the actual webshop (owner 2026-12-13) */
+.bxb__pics--one { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.bxb__ph--shot { background-position: top left; background-size: cover; min-height: 420px; box-shadow: 0 10px 30px rgba(31,26,36,.16), inset 0 0 0 1px var(--line); }

@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Cloudflare Pages build for www.welyflor.com (production) and *.pages.dev (preview).
+//
+//   Build command:          node cloudflare/build.mjs
+//   Build output directory: dist
+//   Root directory:         (repository root)      Functions: ./functions (picked up automatically)
+//
+// What it does (no npm packages needed, Node >= 18):
+//  1. copies the static site (this repository minus tooling) to dist/
+//  2. removes the GitHub-Pages-preview <meta name="robots" content="noindex, nofollow"> (production must be indexable;
+//     *.pages.dev previews get X-Robots-Tag: noindex from _headers instead)
+//  3. rewrites own URLs to the form Cloudflare Pages serves (it 308-redirects /x.html -> /x and /index.html -> /):
+//     canonical, hreflang, og:url, JSON-LD, sitemap and relative links, so Google never sees a redirecting canonical
+//  4. writes robots.txt, sitemap.xml (from the pages' own canonical + hreflang tags), _headers, _redirects
+//     (old WordPress URLs, target checked to exist, else a safe fallback), _routes.json and 404.html
+// The source files are never modified. Re-run is idempotent (dist/ is deleted first).
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const CF = path.join(ROOT, 'cloudflare');
+const OUT = path.join(ROOT, process.env.WF_OUT || 'dist');
+const ORIGIN = 'https://www.welyflor.com';
+const SKIP = new Set(['.git', '.github', '.nojekyll', 'cloudflare', 'functions', 'dist', 'node_modules', 'README.md', 'robots.txt',
+  'sitemap.xml', '.htaccess', 'send.php', 'geo.php', 'tools', 'REVIEW.md', '.DS_Store', 'package.json', 'package-lock.json', 'wrangler.toml', '.dev.vars', '.wrangler', '.gitignore']);
+
+const log = (...a) => console.log('[build]', ...a);
+fs.rmSync(OUT, { recursive: true, force: true });
+
+// 1. copy
+function copyDir(src, dst, top) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if ((top && SKIP.has(e.name)) || e.name === '.DS_Store' || e.name.startsWith('.dev.vars')) continue;
+    const s = path.join(src, e.name), d = path.join(dst, e.name);
+    if (e.isDirectory()) copyDir(s, d, false); else fs.copyFileSync(s, d);
+  }
+}
+copyDir(ROOT, OUT, true);
+copyDir(path.join(CF, 'fonts'), path.join(OUT, 'assets', 'fonts'), false);
+
+// 2 + 3. HTML rewrites
+const htmlFiles = [];
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) htmlFiles.push(p); } })(OUT);
+
+// body text font (Manrope latin), preloaded to avoid the layout shift when it arrives (Lighthouse CLS)
+const BODY_FONT = fs.readdirSync(path.join(CF, 'fonts')).find((f) => /^manrope-normal-latin-[^e]/.test(f));
+const pretty = (u) => u.replace(/(^|\/)index\.html(?=$|[#?])/, '$1').replace(/\.html(?=$|[#?])/, '');
+let stripped = 0;
+for (const f of htmlFiles) {
+  let h = fs.readFileSync(f, 'utf8');
+  const before = h.length;
+  h = h.replace(/[ \t]*<meta name="robots" content="noindex, nofollow">\r?\n?/g, '');
+  if (h.length !== before) stripped++;
+  // self-hosted fonts instead of Google Fonts (no visitor IP to Google: GDPR, LG Muenchen 3 O 17493/20)
+  const up = '../'.repeat(path.relative(OUT, f).split(path.sep).length - 1);
+  h = h.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"( crossorigin(="")?)?>\r?\n?/g, '')
+       .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/g, `<link rel="preload" href="${up}assets/fonts/${BODY_FONT}" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${up}assets/fonts/fonts.css">`);
+  // absolute own URLs (canonical, hreflang, og:url, JSON-LD, language links)
+  h = h.replace(/https:\/\/www\.welyflor\.com\/([A-Za-z0-9_\-\/]*?(?:index)?\.html)(?=[#?"'\s<\\])/g, (m, p) => ORIGIN + '/' + pretty(p));
+  // relative links/attributes to own pages: href="catalog.html", href="../index.html#x", data-path="catalog.html"
+  h = h.replace(/(\s(?:href|data-path)=")((?:\.\.\/)?[a-z0-9\-\/]*?\.html)([#?][^"]*)?"/gi, (m, a, p, rest) => {
+    if (/^[a-z]+:/i.test(p)) return m;
+    if (a.includes('data-path')) return m; // keep: assets/i18n.js treats 'index.html' specially; Pages redirects the rest
+    const q = pretty(p) || './'; // index.html -> ./ , ../index.html -> ../ , catalog.html -> catalog
+    return a + q + (rest || '') + '"';
+  });
+  fs.writeFileSync(f, h);
+}
+log(`${htmlFiles.length} HTML files, preview noindex meta removed from ${stripped}`);
+
+// 404 page (own file; Pages serves /404.html with status 404 for every unknown path)
+fs.copyFileSync(path.join(CF, '404.html'), path.join(OUT, '404.html'));
+
+// 4a. robots.txt
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /geo.php\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+
+// 4b. sitemap.xml from each page's canonical + hreflang (only indexable pages that are canonical to themselves)
+let lastmod;
+try { lastmod = execSync('git log -1 --format=%cs', { cwd: ROOT }).toString().trim(); } catch { lastmod = ''; }
+if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) lastmod = new Date().toISOString().slice(0, 10);
+const entries = [];
+for (const f of htmlFiles) {
+  const rel = path.relative(OUT, f).split(path.sep).join('/');
+  if (rel === '404.html') continue;
+  const h = fs.readFileSync(f, 'utf8');
+  if (/<meta name="robots" content="[^"]*noindex/i.test(h)) continue;
+  const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  if (!canon) continue;
+  const self = ORIGIN + '/' + pretty(rel);
+  if (canon !== self) continue; // a page that names another URL as canonical is not listed
+  const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  entries.push({ loc: canon, alts, home: /\/(index\.html)?$/.test(rel) || rel === 'index.html' });
+}
+entries.sort((a, b) => (b.home - a.home) || a.loc.localeCompare(b.loc));
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+  entries.map((e) => `<url><loc>${esc(e.loc)}</loc><lastmod>${lastmod}</lastmod>` +
+    e.alts.map(([l, u]) => `\n  <xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('') + '</url>').join('\n') + '\n</urlset>\n');
+log(`sitemap.xml: ${entries.length} URLs`);
+
+// 4c. _headers (static assets only; the Functions set their own headers)
+fs.copyFileSync(path.join(CF, '_headers'), path.join(OUT, '_headers'));
+
+// 4d. _redirects from cloudflare/redirects.txt: "old-path  new-path  [fallback]" ; target must exist in dist
+const exists = (p) => {
+  const clean = p.replace(/[#?].*$/, '');
+  if (clean === '/' ) return true;
+  const rel = clean.replace(/^\//, '');
+  return fs.existsSync(path.join(OUT, rel + '.html')) || fs.existsSync(path.join(OUT, rel, 'index.html')) || fs.existsSync(path.join(OUT, rel));
+};
+const lines = ['# Generated by cloudflare/build.mjs from cloudflare/redirects.txt - old WordPress URLs (welyflor.com) -> new site'];
+let nStatic = 0, nFallback = 0;
+for (const raw of fs.readFileSync(path.join(CF, 'redirects.txt'), 'utf8').split('\n')) {
+  const l = raw.replace(/#(?![a-z]).*$/, '').trim(); // a '#' followed by a letter is a fragment (/#farm), not a comment
+  if (!l) continue;
+  const [from, to] = l.split(/\s+/);
+  const options = to.split('|');
+  const target = options.find(exists);
+  if (!target) throw new Error(`redirect target missing: ${from} -> ${to}`);
+  if (target !== options[0]) nFallback++;
+  const forms = from.includes('*') ? [from] : [...new Set([from, from.endsWith('/') ? from.slice(0, -1) : from + '/'])];
+  for (const f of forms) { if (f) { lines.push(`${f} ${target} 301`); nStatic++; } }
+}
+// Static rules must come before any splat/placeholder rule: Pages counts every rule after the first splat as
+// "dynamic" (max 100) and silently skips the rest. Keep relative order inside each group.
+const isDyn = (r) => /[*:]/.test(r.split(' ')[0]);
+const ordered = [lines[0], ...lines.slice(1).filter((r) => !isDyn(r)), ...lines.slice(1).filter(isDyn)];
+if (ordered.filter(isDyn).length > 100 || ordered.length - 1 > 2100) throw new Error('_redirects over the Pages limits');
+fs.writeFileSync(path.join(OUT, '_redirects'), ordered.join('\n') + '\n');
+log(`_redirects: ${nStatic} rules (${nFallback} old products no longer in the catalog -> fallback)`);
+
+// 4e. _routes.json: only the two Functions are invoked; every static request stays free and unlimited
+fs.writeFileSync(path.join(OUT, '_routes.json'), JSON.stringify({ version: 1, include: ['/send.php', '/geo.php'], exclude: [] }, null, 2) + '\n');
+
+// sanity: Pages limits (20,000 files, 25 MiB per file on the Free plan)
+let n = 0, big = [];
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else { n++; const s = fs.statSync(p).size; if (s > 25 * 1024 * 1024) big.push(p); } } })(OUT);
+if (n > 20000 || big.length) throw new Error(`Pages limits exceeded: ${n} files, too big: ${big.join(', ')}`);
+log(`dist ready: ${n} files (limit 20,000), largest file under 25 MiB`);

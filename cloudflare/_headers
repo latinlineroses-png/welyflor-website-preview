@@ -1,0 +1,30 @@
+# Cloudflare Pages response headers for static files (Functions /send.php and /geo.php set their own).
+# Max 100 rules, 2,000 characters per line: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Not fingerprinted: images/CSS/JS keep their file names when they change, so cache moderately.
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/assets/styles.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Preview hosts are never indexed (production = www.welyflor.com only).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

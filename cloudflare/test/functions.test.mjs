@@ -154,3 +154,27 @@ test('geo: request.cf.country, CF-IPCountry header, XX/T1/garbage -> null, no ca
   assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
   assert.equal(handleGeo(new Request('https://x/geo.php', { method: 'POST' })).status, 405);
 });
+
+// temporary Gmail route (owner 2026-12-13): used only while the Microsoft 365 variables are missing
+const RELAY = { GMAIL_RELAY_URL: 'https://script.google.com/macros/s/TEST/exec', GMAIL_RELAY_KEY: 'relay-test-key' };
+function relayFetch(answer = { ok: true }, status = 200) {
+  const calls = []; const f = async (url, init = {}) => { calls.push({ url: String(url), init }); if (!String(url).startsWith('https://script.google.com/')) throw new Error('unexpected fetch ' + url); return new Response(JSON.stringify(answer), { status }); };
+  f.calls = calls; return f;
+}
+test('Gmail route: no Microsoft 365 variables -> the message goes to the Apps Script with the key and reply-to', async () => {
+  const { res, body, f } = await run(req(good), RELAY, relayFetch());
+  assert.equal(res.status, 200); assert.deepEqual(body, { ok: true });
+  assert.equal(f.calls.length, 1); assert.equal(f.calls[0].url, RELAY.GMAIL_RELAY_URL);
+  const d = JSON.parse(f.calls[0].init.body);
+  assert.equal(d.key, 'relay-test-key'); assert.equal(d.replyTo, 'anna@example.com'); assert.equal(d.replyName, 'Anna Test');
+  assert.equal(d.subject, 'Account request - Flowers BV (Europe (Amsterdam))');
+  assert.match(d.body, /Message:\nHello\nwe need roses/); assert.match(d.body, /Meant for verkoop@welyflor\.com/);
+});
+test('Gmail route: script refuses (wrong key) -> visitor sees the normal failure message', async () => {
+  const { res, body } = await run(req(good), RELAY, relayFetch({ ok: false, error: 'key' }));
+  assert.equal(res.status, 500); assert.equal(body.error, ERR.failed);
+});
+test('Gmail route is not used once Microsoft 365 is connected', async () => {
+  const { res, f } = await run(req(good), { ...ENV, ...RELAY });
+  assert.equal(res.status, 200); assert.ok(f.calls.every((c) => !c.url.startsWith('https://script.google.com/')));
+});

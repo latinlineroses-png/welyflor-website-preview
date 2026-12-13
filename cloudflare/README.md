@@ -19,6 +19,10 @@ The repository root is the static site (also served as the GitHub Pages team pre
 Production variables (Settings > Variables and Secrets, type **Secret** for the client secret; never in git):
 `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MAIL_FROM` (`website@welyflor.com`).
 Optional: `MAIL_TO_EUROPE`, `MAIL_TO_DEFAULT`, `TURNSTILE_SECRET_KEY`, KV binding `RATE_LIMIT`.
+
+**Until Microsoft 365 is connected (owner 2026-12-13):** set only `GMAIL_RELAY_URL` (the Apps Script web-app URL)
+and `GMAIL_RELAY_KEY` (type **Secret**, the KEY in the script). Every form message then goes from Welyflor's Google
+account to the owner (`cloudflare/gmail-relay.gs`). As soon as the `MS_*` variables exist, Microsoft 365 is used instead.
 Preview variables: `MAIL_DRY_RUN` = `1` (forms are validated but nothing is sent).
 
 ## What the build writes

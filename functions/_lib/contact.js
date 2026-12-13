@@ -12,6 +12,9 @@
 //   TURNSTILE_SECRET_KEY optional: when set, a valid Cloudflare Turnstile token is required
 //   RATE_LIMIT          optional KV namespace binding; without it the limit is kept per Worker isolate (best effort)
 //   MAIL_DRY_RUN        "1" = do everything except the Graph calls (answers {ok:true, dryRun:true}); for previews
+//   GMAIL_RELAY_URL / GMAIL_RELAY_KEY   temporary route (owner 2026-12-13) while Microsoft 365 is not connected: the
+//                       message goes to a Google Apps Script web app in Welyflor's Google account, which e-mails it to
+//                       the owner (cloudflare/gmail-relay.gs). Used only when the MS_* variables are missing.
 
 export const MARKET = {
   USA: 'North America (Miami)', EUROPE: 'Europe (Amsterdam)', POLAND: 'Poland (Kraków)',
@@ -134,6 +137,17 @@ export async function sendViaGraph(mail, env, fetchImpl = fetch) {
   }
 }
 
+// --- temporary Gmail route (Google Apps Script web app) ---------------------------------------------------------------
+export async function sendViaGmailRelay(mail, env, fetchImpl = fetch) {
+  const m = mail.message, to = m.toRecipients[0].emailAddress.address, rt = m.replyTo[0].emailAddress;
+  const r = await fetchImpl(env.GMAIL_RELAY_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow',
+    body: JSON.stringify({ key: env.GMAIL_RELAY_KEY, subject: m.subject, body: m.body.content + `\n(Meant for ${to}; temporary Gmail route.)\n`, replyTo: rt.address, replyName: rt.name })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok !== true) throw new Error('gmail relay ' + r.status + ' ' + (j.error || ''));
+}
+
 // --- request handler ---------------------------------------------------------------------------------------------------
 export async function handleContact(request, env = {}, deps = {}) {
   const fetchImpl = deps.fetch || fetch, now = deps.now || Date.now();
@@ -160,6 +174,11 @@ export async function handleContact(request, env = {}, deps = {}) {
   const country = (request.cf && request.cf.country) || request.headers.get('CF-IPCountry') || '';
   const mail = buildMail(p.msg, env, { now, country, page: request.headers.get('Referer') || '' });
   if (env.MAIL_DRY_RUN === '1') return json(200, { ok: true, dryRun: true });
+  if ((!env.MS_TENANT_ID || !env.MS_CLIENT_ID || !env.MS_CLIENT_SECRET) && env.GMAIL_RELAY_URL && env.GMAIL_RELAY_KEY) {
+    try { await sendViaGmailRelay(mail, env, fetchImpl); }
+    catch (e) { console.error('contact: ' + e.message); return json(500, { ok: false, error: ERR.failed }); }
+    return json(200, { ok: true });
+  }
   if (!env.MS_TENANT_ID || !env.MS_CLIENT_ID || !env.MS_CLIENT_SECRET) {
     console.error('contact: Microsoft Graph variables missing');
     return json(500, { ok: false, error: ERR.failed });

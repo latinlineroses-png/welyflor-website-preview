@@ -47,12 +47,21 @@ const htmlFiles = [];
 // body text font (Manrope latin), preloaded to avoid the layout shift when it arrives (Lighthouse CLS)
 const BODY_FONT = fs.readdirSync(path.join(CF, 'fonts')).find((f) => /^manrope-normal-latin-[^e]/.test(f));
 const pretty = (u) => u.replace(/(^|\/)index\.html(?=$|[#?])/, '$1').replace(/\.html(?=$|[#?])/, '');
+// Where the website's app buttons point. WF_APPS=staging (test site new.welyflor.com) -> staging hosts; default = production.
+const APPS = process.env.WF_APPS === 'staging'
+  ? { bunch: 'https://staging-bunch.welyflor.com/', trade: 'https://staging-trade.welyflor.com/' }
+  : { bunch: 'https://bunch.welyflor.com/', trade: 'https://trade.welyflor.com/' };
+{
+  const mj = path.join(OUT, 'assets', 'main.js');
+  if (fs.existsSync(mj)) fs.writeFileSync(mj, fs.readFileSync(mj, 'utf8').replace(/trade: ''/, `trade: '${APPS.trade}'`));
+}
 let stripped = 0;
 for (const f of htmlFiles) {
   let h = fs.readFileSync(f, 'utf8');
   const before = h.length;
   h = h.replace(/[ \t]*<meta name="robots" content="noindex, nofollow">\r?\n?/g, '');
   if (h.length !== before) stripped++;
+  h = h.split('https://bunch.welyflor.com/').join(APPS.bunch);
   // self-hosted fonts instead of Google Fonts (no visitor IP to Google: GDPR, LG Muenchen 3 O 17493/20)
   const up = '../'.repeat(path.relative(OUT, f).split(path.sep).length - 1);
   h = h.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"( crossorigin(="")?)?>\r?\n?/g, '')

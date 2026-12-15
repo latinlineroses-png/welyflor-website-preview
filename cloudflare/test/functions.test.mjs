@@ -6,7 +6,7 @@ import { handleGeo, countryOf } from '../../functions/_lib/geo.js';
 import { onRequest as sendRoute } from '../../functions/send.php.js';
 import { onRequest as geoRoute } from '../../functions/geo.php.js';
 
-const ENV = { MS_TENANT_ID: 'tenant-guid', MS_CLIENT_ID: 'client-id', MS_CLIENT_SECRET: 'not-a-real-secret', MAIL_FROM: 'website@welyflor.com' };
+const ENV = { MS_TENANT_ID: 'tenant-guid', MS_CLIENT_ID: 'client-id', MS_CLIENT_SECRET: 'not-a-real-secret', MAIL_FROM: 'sales@welyflor.com' };
 const NOW = Date.UTC(2026, 11, 13, 12, 0, 0);
 const good = { form: 'Account request', t: NOW - 10000, name: 'Anna Test', company: 'Flowers BV', email: 'anna@example.com',
   phone: '+31 6 1234', region: 'EUROPE', business: 'Wholesaler', message: 'Hello\nwe need roses', website: '' };
@@ -35,7 +35,7 @@ function mockFetch({ tokenStatus = 200, sendStatus = 202, turnstile = true } = {
 const run = async (r, env = ENV, f = mockFetch()) => { const res = await handleContact(r, env, { fetch: f, now: NOW }); return { res, body: await res.json(), f }; };
 test.beforeEach(() => { _resetMemoryRateLimit(); _resetTokenCache(); });
 
-test('valid message: token (client credentials) + Graph sendMail as website@, to verkoop@ for Europe', async () => {
+test('valid message: token (client credentials) + Graph sendMail as sales@, Europe also to sales@ (owner 2026-12-15)', async () => {
   const { res, body, f } = await run(req(good));
   assert.equal(res.status, 200); assert.deepEqual(body, { ok: true });
   assert.equal(f.calls.length, 2);
@@ -45,10 +45,10 @@ test('valid message: token (client credentials) + Graph sendMail as website@, to
   assert.equal(form.get('grant_type'), 'client_credentials');
   assert.equal(form.get('scope'), 'https://graph.microsoft.com/.default');
   const send = f.calls[1];
-  assert.equal(send.url, 'https://graph.microsoft.com/v1.0/users/website%40welyflor.com/sendMail');
+  assert.equal(send.url, 'https://graph.microsoft.com/v1.0/users/sales%40welyflor.com/sendMail');
   assert.equal(send.init.headers.Authorization, 'Bearer tok-123');
   const mail = JSON.parse(send.init.body);
-  assert.equal(mail.message.toRecipients[0].emailAddress.address, 'verkoop@welyflor.com');
+  assert.equal(mail.message.toRecipients[0].emailAddress.address, 'sales@welyflor.com');
   assert.equal(mail.message.replyTo[0].emailAddress.address, 'anna@example.com');
   assert.equal(mail.message.subject, 'Account request - Flowers BV (Europe (Amsterdam))');
   assert.match(mail.message.body.content, /Message:\nHello\nwe need roses/);
@@ -168,7 +168,7 @@ test('Gmail route: no Microsoft 365 variables -> the message goes to the Apps Sc
   const d = JSON.parse(f.calls[0].init.body);
   assert.equal(d.key, 'relay-test-key'); assert.equal(d.replyTo, 'anna@example.com'); assert.equal(d.replyName, 'Anna Test');
   assert.equal(d.subject, 'Account request - Flowers BV (Europe (Amsterdam))');
-  assert.match(d.body, /Message:\nHello\nwe need roses/); assert.match(d.body, /Meant for verkoop@welyflor\.com/);
+  assert.match(d.body, /Message:\nHello\nwe need roses/); assert.match(d.body, /Meant for sales@welyflor\.com/);
 });
 test('Gmail route: script refuses (wrong key) -> visitor sees the normal failure message', async () => {
   const { res, body } = await run(req(good), RELAY, relayFetch({ ok: false, error: 'key' }));

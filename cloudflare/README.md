@@ -17,7 +17,7 @@ The repository root is the static site (also served as the GitHub Pages team pre
 | Preview branches | "None" or "Custom: p2/*" (each preview build counts toward 500 builds/month) |
 
 Production variables (Settings > Variables and Secrets, type **Secret** for the client secret; never in git):
-`MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MAIL_FROM` (`website@welyflor.com`).
+`MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MAIL_FROM` (`sales@welyflor.com`; owner 2026-12-15: all website mail to and from sales@).
 Optional: `MAIL_TO_EUROPE`, `MAIL_TO_DEFAULT`, `TURNSTILE_SECRET_KEY`, KV binding `RATE_LIMIT`.
 
 **Until Microsoft 365 is connected (owner 2026-12-13):** set only `GMAIL_RELAY_URL` (the Apps Script web-app URL)

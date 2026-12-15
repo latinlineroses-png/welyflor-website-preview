@@ -7,7 +7,7 @@
 //   MS_CLIENT_ID        app registration (client) id, Microsoft Graph application permission Mail.Send,
 //                       limited to the MAIL_FROM mailbox with an Exchange Online application access policy / RBAC
 //   MS_CLIENT_SECRET    client secret (type: Secret)
-//   MAIL_FROM           sending mailbox, default website@welyflor.com (a shared mailbox needs no licence)
+//   MAIL_FROM           sending mailbox, default sales@welyflor.com (owner 2026-12-15: all website mail via sales@)
 //   MAIL_TO_EUROPE / MAIL_TO_DEFAULT   optional overrides of the recipients below
 //   TURNSTILE_SECRET_KEY optional: when set, a valid Cloudflare Turnstile token is required
 //   RATE_LIMIT          optional KV namespace binding; without it the limit is kept per Worker isolate (best effort)
@@ -22,7 +22,7 @@ export const MARKET = {
 };
 export function recipients(env = {}) {
   const def = env.MAIL_TO_DEFAULT || 'sales@welyflor.com';
-  return { USA: def, EUROPE: env.MAIL_TO_EUROPE || 'verkoop@welyflor.com', POLAND: def, FOBUIO: def, SOURCING: def, OTHER: def };
+  return { USA: def, EUROPE: env.MAIL_TO_EUROPE || def, POLAND: def, FOBUIO: def, SOURCING: def, OTHER: def };
 }
 
 // Same English messages as send.php: assets/main.js recognises "valid email" and "too many" and translates them.
@@ -126,7 +126,7 @@ export async function graphToken(env, fetchImpl = fetch, nowMs = Date.now()) {
   return tokenCache.token;
 }
 export async function sendViaGraph(mail, env, fetchImpl = fetch) {
-  const from = env.MAIL_FROM || 'website@welyflor.com';
+  const from = env.MAIL_FROM || 'sales@welyflor.com';
   const token = await graphToken(env, fetchImpl);
   const r = await fetchImpl(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
     method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(mail)

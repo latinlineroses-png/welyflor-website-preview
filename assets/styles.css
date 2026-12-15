@@ -490,3 +490,14 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .swatches { gap: 8px; }
 @media (max-width: 600px) { .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 12px; } .cat-grid .var img { width: 112px; height: 112px; } .cat-grid .var div { padding: 10px 2px 0; } }
 @media (prefers-reduced-motion: reduce) { .cat-grid .var img { opacity: 1; transition: none; } }
+
+/* Header fit on laptops (owner 2026-12-15): keep Miami / Amsterdam / Bunch × Box / Sourcing / Catalog / Contact in the
+   top bar instead of folding everything into the burger. Sustainability (and Our farm on narrower laptops) stay in
+   the burger menu and on the page itself. */
+@media (min-width: 1081px) {
+  .hdr:not(.hdr--compact) .nav:not(.is-open) a[href$="#sustainability"] { display: none; }
+  .nav a { padding: 10px 9px; }
+}
+@media (min-width: 1081px) and (max-width: 1279px) {
+  .hdr:not(.hdr--compact) .nav:not(.is-open) a[href$="#farm"] { display: none; }
+}

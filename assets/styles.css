@@ -371,6 +371,7 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .form-msg { font-size: 14.5px; font-weight: 600; margin: 4px 0 0; }
 .form-msg:empty { display: none; }
+.ts-box:empty { display: none; }
 .form-msg.ok { color: #2f6b3a; background: #e7f2e4; padding: 12px 14px; border-radius: 12px; }
 .form-msg.err { color: #9b1c1c; background: #fdeaea; padding: 12px 14px; border-radius: 12px; }
 .form button[disabled] { opacity: .7; cursor: wait; }

@@ -114,11 +114,44 @@
   });
 
   // Forms -> sent straight away by send.php on the web server (no mail program opens). The visitor stays on the page.
+  // Cloudflare Turnstile (spam check, usually invisible). The server (functions/_lib/contact.js) requires the token
+  // once TURNSTILE_SECRET_KEY is set in Cloudflare Pages. Site key is public.
+  var TS_KEY = '0x4AAAAAAGxPk9L89wnZwTMG', tsLoad = null;
+  function loadTs() {
+    if (tsLoad) return tsLoad;
+    tsLoad = new Promise(function (res) {
+      window.wfTsLoaded = function () { res(window.turnstile || null); };
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=wfTsLoaded';
+      s.async = true; s.defer = true; s.onerror = function () { res(null); };
+      document.head.appendChild(s);
+    });
+    return tsLoad;
+  }
+  function tsToken(ts, wid, ms) { // the token can take a moment; wait up to ms
+    return new Promise(function (res) {
+      var end = Date.now() + ms;
+      (function poll() {
+        var v = ts && wid != null ? ts.getResponse(wid) : '';
+        if (v || !ts || wid == null || Date.now() > end) return res(v || '');
+        setTimeout(poll, 250);
+      })();
+    });
+  }
+
   document.querySelectorAll('.js-mailform').forEach(function (f) {
     var started = Date.now();
+    var tsBox = document.createElement('div'); tsBox.className = 'ts-box full';
+    var ts = null, wid = null;
+    loadTs().then(function (api) {
+      if (!api) return;
+      ts = api;
+      wid = api.render(tsBox, { sitekey: TS_KEY, appearance: 'interaction-only', size: 'flexible' });
+    });
     var hp = document.createElement('input'); // honeypot: hidden from people, bots fill it
     hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
     f.appendChild(hp);
+    f.appendChild(tsBox);
     var msg = document.createElement('p'); msg.className = 'form-msg full'; msg.setAttribute('role', 'status'); f.appendChild(msg);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -126,7 +159,11 @@
       var data = { form: f.getAttribute('data-subject') || 'Website', t: started };
       new FormData(f).forEach(function (v, k) { data[k] = v; });
       btn.disabled = true; btn.textContent = t('form.sending'); msg.className = 'form-msg full'; msg.textContent = '';
-      fetch(((window.WF_I18N && window.WF_I18N.root) || '') + 'send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      tsToken(ts, wid, 8000)
+        .then(function (tok) {
+          if (tok) data['cf-turnstile-response'] = tok;
+          return fetch(((window.WF_I18N && window.WF_I18N.root) || '') + 'send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (r) {
           if (!r.ok) throw new Error(r.error || '');
@@ -139,7 +176,10 @@
           var e = (err && err.message) || '';
           msg.textContent = /valid email/i.test(e) ? t('form.errInvalid') : /too many/i.test(e) ? t('form.errRate') : t('form.err');
         })
-        .then(function () { btn.disabled = false; btn.textContent = ''; kids.forEach(function (n) { btn.appendChild(n); }); });
+        .then(function () {
+          if (ts && wid != null) { try { ts.reset(wid); } catch (x) { /* widget gone */ } } // a token works only once
+          btn.disabled = false; btn.textContent = ''; kids.forEach(function (n) { btn.appendChild(n); });
+        });
     });
   });
 

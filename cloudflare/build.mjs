@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CF = path.join(ROOT, 'cloudflare');
@@ -55,6 +56,11 @@ const APPS = process.env.WF_APPS === 'staging'
   const mj = path.join(OUT, 'assets', 'main.js');
   if (fs.existsSync(mj)) fs.writeFileSync(mj, fs.readFileSync(mj, 'utf8').replace(/trade: ''/, `trade: '${APPS.trade}'`));
 }
+// cache busting: Cloudflare's edge keeps assets for hours, so each own .js/.css link gets ?v=<content hash>
+const VER = {};
+for (const n of fs.readdirSync(path.join(OUT, 'assets'))) {
+  if (/\.(js|css)$/.test(n)) VER[n] = crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, 'assets', n))).digest('hex').slice(0, 10);
+}
 let stripped = 0;
 for (const f of htmlFiles) {
   let h = fs.readFileSync(f, 'utf8');
@@ -75,6 +81,7 @@ for (const f of htmlFiles) {
     const q = pretty(p) || './'; // index.html -> ./ , ../index.html -> ../ , catalog.html -> catalog
     return a + q + (rest || '') + '"';
   });
+  h = h.replace(/(\s(?:src|href)=")((?:\.\.\/)*assets\/)([a-z0-9._-]+\.(?:js|css))"/gi, (m, a, dir, n) => VER[n] ? `${a}${dir}${n}?v=${VER[n]}"` : m);
   fs.writeFileSync(f, h);
 }
 log(`${htmlFiles.length} HTML files, preview noindex meta removed from ${stripped}`);

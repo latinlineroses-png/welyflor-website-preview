@@ -26,7 +26,7 @@ function jsonLd() {
     '@type': 'Organization', '@id': SITE + '#org', name: 'Welyflor', url: SITE, logo: SITE + 'assets/img/logo-color.png',
     image: SITE + 'assets/img/hero-greenhouse.jpg', foundingDate: '1995', email: 'sales@welyflor.com',
     description: 'Wholesale premium roses: family-owned grower of premium Ecuadorian roses since 1995, with a 60+ hectare farm in Cayambe, Ecuador, and stock in Miami, Amsterdam and Kraków.',
-    sameAs: ['https://www.instagram.com/welyflor/', 'https://www.facebook.com/welyflor/', 'https://www.linkedin.com/company/welyflor-ecuador/'],
+    sameAs: ['https://www.instagram.com/welyflor/', 'https://www.linkedin.com/company/welyflor-ecuador/'],
     contactPoint: [
       { '@type': 'ContactPoint', telephone: '+1-386-359-4166', contactType: 'sales', areaServed: ['US', 'CA', 'MX'], availableLanguage: ['English', 'Spanish'] },
       { '@type': 'ContactPoint', telephone: '+31-20-765-0005', contactType: 'sales', areaServed: 'EU', availableLanguage: ['English', 'Dutch', 'German'] },

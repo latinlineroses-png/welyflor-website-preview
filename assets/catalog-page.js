@@ -22,11 +22,13 @@
   });
   // Cards are pre-rendered in the HTML by tools/build-pages.py (crawlable names + images); build them only if missing.
   var ROOT = (I && I.root) || '';
+  // variety page slug, same as tools/seo-pages.mjs
+  var slug = function (n) { return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
   var cards = CAT.map(function (v) {
     var a = document.getElementById(v.name);
     if (!a || !grid.contains(a)) {
       a = document.createElement('a');
-      a.className = 'var'; a.id = v.name; a.href = '#' + encodeURIComponent(v.name);
+      a.className = 'var'; a.id = v.name; a.href = 'rose-' + slug(v.name) + '.html';
       a.innerHTML = '<img loading="lazy" alt=""><div><b></b><span class="vmeta"><small></small><em></em></span></div>';
       a.querySelector('img').src = ROOT + v.img;
       a.querySelector('b').textContent = v.name;

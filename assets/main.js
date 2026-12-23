@@ -142,12 +142,25 @@
   document.querySelectorAll('.js-mailform').forEach(function (f) {
     var started = Date.now();
     var tsBox = document.createElement('div'); tsBox.className = 'ts-box full';
-    var ts = null, wid = null;
-    loadTs().then(function (api) {
-      if (!api) return;
-      ts = api;
-      wid = api.render(tsBox, { sitekey: TS_KEY, appearance: 'interaction-only', size: 'flexible' });
-    });
+    var ts = null, wid = null, ready = null;
+    // Turnstile (~2.6 MB) loads only when the visitor gets near the form: form scrolled into view, focused, touched,
+    // or at the latest on submit (owner 2026-12-23: lighter home page). The submit handler waits for it.
+    function ensureTs() {
+      if (ready) return ready;
+      ready = loadTs().then(function (api) {
+        if (!api) return;
+        ts = api;
+        try { wid = api.render(tsBox, { sitekey: TS_KEY, appearance: 'interaction-only', size: 'flexible' }); } catch (x) { wid = null; }
+      });
+      return ready;
+    }
+    ['focusin', 'pointerdown', 'touchstart'].forEach(function (ev) { f.addEventListener(ev, ensureTs, { once: true, passive: true }); });
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { tio.disconnect(); ensureTs(); }
+      }, { rootMargin: '200px 0px' });
+      tio.observe(f);
+    }
     var hp = document.createElement('input'); // honeypot: hidden from people, bots fill it
     hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
     f.appendChild(hp);
@@ -159,7 +172,8 @@
       var data = { form: f.getAttribute('data-subject') || 'Website', t: started };
       new FormData(f).forEach(function (v, k) { data[k] = v; });
       btn.disabled = true; btn.textContent = t('form.sending'); msg.className = 'form-msg full'; msg.textContent = '';
-      tsToken(ts, wid, 8000)
+      ensureTs()
+        .then(function () { return tsToken(ts, wid, 8000); })
         .then(function (tok) {
           if (tok) data['cf-turnstile-response'] = tok;
           return fetch(((window.WF_I18N && window.WF_I18N.root) || '') + 'send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -190,7 +204,7 @@
     var pick = ['Pink Floyd', 'Wild Spirit', 'Mondial', 'Explorer', 'Country Blues', 'Brighton', 'Mother of Pearl', 'Coral Reef', 'Freedom', 'Deep Purple', 'Tiffany', 'Playa Blanca', 'Cherry O!', 'High Magic'];
     pick.map(function (n) { return CAT.find(function (c) { return c.name === n; }); }).filter(Boolean).forEach(function (v) {
       var a = document.createElement('a');
-      a.className = 'var'; a.href = 'catalog.html#' + encodeURIComponent(v.name);
+      a.className = 'var'; a.href = 'rose-' + v.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html'; // own variety page (SEO)
       a.innerHTML = '<img loading="lazy" alt=""><div><b></b><small></small></div>';
       a.querySelector('img').src = ((window.WF_I18N && window.WF_I18N.root) || '') + v.img;
       a.querySelector('b').textContent = v.name;

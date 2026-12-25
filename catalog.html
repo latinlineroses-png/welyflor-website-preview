@@ -1,10 +1,10 @@
 <!doctype html>
-<html data-path="catalog.html" lang="en" data-krakow="off">
+<html data-path="catalog.html" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rose catalog — Welyflor</title>
-<meta name="description" content="The full Welyflor rose catalog: every variety we grow, by colour. Live availability and prices in the Miami, Amsterdam and Kraków webshops.">
+<meta name="description" content="The full Welyflor rose catalog: every variety we grow, by colour. Live availability and prices in the Miami and Amsterdam webshops.">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:url" content="https://www.welyflor.com/catalog.html">
 <meta property="og:title" content="Rose catalog — Welyflor">
-<meta property="og:description" content="The full Welyflor rose catalog: every variety we grow, by colour. Live availability and prices in the Miami, Amsterdam and Kraków webshops.">
+<meta property="og:description" content="The full Welyflor rose catalog: every variety we grow, by colour. Live availability and prices in the Miami and Amsterdam webshops.">
 <meta property="og:image" content="https://www.welyflor.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,7 +52,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="wholesale-roses-miami.html"><span class="dot" style="background:var(--mia)"></span>Miami</a>
       <a href="wholesale-roses-amsterdam.html"><span class="dot" style="background:var(--ams)"></span>Amsterdam</a>
-      <a class="krakow" href="krakow.html"><span class="dot" style="background:var(--krk)"></span>Kraków</a>
+      <!--pl-only:nav-->
       <a href="index.html#bunch-box"><span class="dot" style="background:var(--plum)"></span>Bunch × Box</a>
       <a href="index.html#sourcing" data-i18n="nav.sourcing">Sourcing</a>
       <a href="catalog.html" data-i18n="nav.catalog">Catalog</a>
@@ -81,10 +81,7 @@
           <span class="ic" style="background:var(--plum)">BXB</span>
           <span><b>Bunch × Box</b><small data-i18n="om.bxb">Log in for connected florists</small></span><span>↗</span>
         </a>
-        <a class="krakow" href="krakow.html" role="menuitem">
-          <span class="ic" style="background:var(--krk)">KRK</span>
-          <span><b data-i18n="shop.krk">Kraków webshop</b><small data-i18n="om.krk">Poland · stock in Kraków</small></span><span>→</span>
-        </a>
+        <!--pl-only:order-->
         <hr>
         <a href="index.html#sourcing" role="menuitem">
           <span class="ic" style="background:var(--plum)">✦</span>
@@ -123,7 +120,7 @@
     <div>
       <a class="btn btn--mia" href="https://eshops.kometsales.com/453081" target="_blank" rel="noopener"><span data-i18n="shop.mia">Miami webshop</span> ↗</a>
       <a class="btn btn--rose" href="https://webshop.welyflor.com/Florishop/Account/Login?returnUrl=%2fFlorishop%2f" target="_blank" rel="noopener"><span data-i18n="shop.ams">Amsterdam webshop</span> ↗</a>
-      <a class="btn krakow" style="--bg:var(--krk)" href="krakow.html" data-i18n="shop.krk">Kraków webshop</a>
+      <!--pl-only:catalog-->
     </div>
   </div>
 </main>
@@ -134,7 +131,7 @@
     <div class="ftr__grid">
       <div>
         <img src="assets/img/logo-white.png" alt="Welyflor">
-        <p style="max-width:34ch" data-i18n="ftr.p">Family owned since 1995. Premium Ecuadorian roses from our 60+ hectare farm at 2,850 m, in stock in Miami, Amsterdam and Kraków.</p>
+        <p style="max-width:34ch" data-i18n="ftr.p">Family owned since 1995. Premium Ecuadorian roses from our 60+ hectare farm at 2,850 m, in stock in Miami and Amsterdam.</p>
         <div class="social">
           <a href="https://www.instagram.com/welyflor/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a href="https://www.linkedin.com/company/welyflor-ecuador/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg></a>
@@ -147,7 +144,7 @@
           <li><a href="https://webshop.welyflor.com/Florishop/Account/Login?returnUrl=%2fFlorishop%2f" target="_blank" rel="noopener"><span data-i18n="shop.ams">Amsterdam webshop</span> ↗</a></li>
           <li><a href="index.html#welyflor-trade" data-shop="trade"><span data-i18n="ftr.trade">Welyflor Trade (buy online)</span> ↗</a></li>
           <li><a href="index.html#bunch-box">Bunch × Box</a></li>
-          <li class="krakow"><a href="krakow.html" data-i18n="shop.krk">Kraków webshop</a></li>
+          <!--pl-only:footer-shop-->
           <li><a href="index.html#sourcing" data-i18n="shop.src">Source on request</a></li>
         </ul>
       </div>
@@ -156,7 +153,7 @@
         <ul>
           <li><a href="wholesale-roses-miami.html" data-i18n="loc.mia">Wholesale roses in Miami</a></li>
           <li><a href="wholesale-roses-amsterdam.html" data-i18n="loc.ams">Wholesale roses in Amsterdam</a></li>
-          <li class="krakow"><a href="wholesale-roses-krakow.html" data-i18n="loc.krk">Wholesale roses in Kraków</a></li>
+          <!--pl-only:footer-wholesale-->
         </ul>
       </div>
       <div>

@@ -12,15 +12,6 @@
     if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
   });
 
-  // Kraków: shown only to visitors from Poland (owner 2026-12-01), switched in assets/i18n.js setKrakow (preview: ?krakow=1).
-  function hubTexts() {
-    var on = root.getAttribute('data-krakow') === 'on';
-    document.querySelectorAll('.hubcount').forEach(function (el) { el.textContent = t(on ? 'strip.hubs3' : 'strip.hubs2'); });
-    document.querySelectorAll('.hubnames').forEach(function (el) { el.textContent = on ? 'Miami · Amsterdam · Kraków' : 'Miami · Amsterdam'; });
-  }
-  hubTexts();
-  document.addEventListener('wf:lang', hubTexts);
-
   // WhatsApp contact, routed by visitor country (owner 2026-11-30). The ONLY place for these numbers.
   // Country comes from geo.php via assets/i18n.js (test: ?geo=DE / ?geo=PL / ?geo=EC). Unknown -> Sven.
   var WA = {

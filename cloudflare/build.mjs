@@ -76,6 +76,7 @@ for (const f of htmlFiles) {
   const before = h.length;
   h = h.replace(/[ \t]*<meta name="robots" content="noindex, nofollow">\r?\n?/g, '');
   if (h.length !== before) stripped++;
+  h = h.replace(/[ \t]*<!--\/?pl-(?:only|body)[^>]*-->\r?\n?/g, ''); // empty Poland markers
   h = h.split('https://bunch.welyflor.com/').join(APPS.bunch);
   // self-hosted fonts instead of Google Fonts (no visitor IP to Google: GDPR, LG Muenchen 3 O 17493/20)
   const up = '../'.repeat(path.relative(OUT, f).split(path.sep).length - 1);

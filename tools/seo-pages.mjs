@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PL_ONLY, noticeAttrs, altLinks, sitemapAlts } from './poland.mjs';
 
 const D = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = (process.env.WF_SITE || 'https://www.welyflor.com/').replace(/\/?$/, '/');
@@ -29,13 +30,13 @@ const POPULAR = ['Pink Floyd', 'Mondial', 'Explorer', 'Freedom', 'Country Blues'
 const TX = {
   en: {
     vTitle: '{name} rose – wholesale from Ecuador | Welyflor',
-    vDesc: '{name}, a {colour} rose from our own 60+ ha farm in Cayambe, Ecuador.{lens} Wholesale via our stock in Miami, Amsterdam and Kraków.',
+    vDesc: '{name}, a {colour} rose from our own 60+ ha farm in Cayambe, Ecuador.{lens} Wholesale via our stock in Miami and Amsterdam.',
     vEyebrow: '{Colour} rose', vLens: ' Stem lengths {l} cm.',
     vP1: '{name} is a {colour} rose that we grow ourselves on our farm at 2,850 m at the foot of the Cayambe volcano in Ecuador. Strong sunshine on the equator and cool nights give big heads, strong stems and an intense colour, all year round.',
     vP2: 'Welyflor is a family-owned company that has grown roses since 1995. {name} is cut, graded and packed on our own farm, kept in the cold chain and flown out every day.',
-    vP3: 'Buy {name} wholesale from our stock in Miami for North America, in Amsterdam for Europe or in Kraków for Poland, or buy FOB Quito through Welyflor Trade. Live availability, lengths and prices are in the webshop for your market.',
+    vP3: 'Buy {name} wholesale from our stock in Miami for North America or in Amsterdam for Europe, or buy FOB Quito through Welyflor Trade. Live availability, lengths and prices are in the webshop for your market.',
     fColour: 'Colour', fLens: 'Stem lengths', fOrigin: 'Origin', fOriginV: 'Cayambe, Ecuador (2,850 m)', fGrower: 'Grower', fGrowerV: 'Welyflor, family owned since 1995',
-    fStock: 'Stock', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'on request',
+    fStock: 'Stock', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'on request',
     related: 'More {colour} roses', mia: 'Miami webshop', ams: 'Amsterdam webshop', src: 'Ask us / source on request', home: 'Welyflor homepage',
     markets: {
       miami: { title: 'Wholesale roses in Miami – Ecuadorian roses | Welyflor',
@@ -50,24 +51,18 @@ const TX = {
         p: ['Our Dutch team runs our stock warehouse at Meerlandenweg 33 in Amstelveen, close to Schiphol and the Aalsmeer flower hub. Our customers order from live European stock and we deliver across Europe.',
           'Through Welyflor Trade you can also buy whole boxes: packed boxes in inventory at IPH in Amsterdam, ready to load on your truck, boxes in transit from Quito, or FOB Quito.',
           'All roses come from our own 60+ hectare farm in Cayambe, Ecuador, family owned since 1995, with more than 100 varieties in every colour.'] },
-      krakow: { title: 'Wholesale roses in Kraków – Ecuadorian roses | Welyflor',
-        desc: 'Wholesale premium Ecuadorian roses from our stock in Kraków. Fresh supply every day, our own delivery across Poland, order online day and night.',
-        h1: 'Wholesale roses in <em>Kraków</em>', eyebrow: 'Poland',
-        p: ['Welyflor has stock in Kraków for our customers in Poland, with fresh supply every day and our own delivery across the country.',
-          'The roses come from our own 60+ hectare farm in Cayambe, Ecuador, family owned since 1995: more than 100 varieties in every colour and length.',
-          'Order online day and night, or call our Polish team on +48 514 909 019.'] },
     },
     popular: 'Popular varieties',
   },
   nl: {
     vTitle: '{name} roos – groothandel uit Ecuador | Welyflor',
-    vDesc: '{name}, een {colour} roos van onze kwekerij van 60+ ha in Cayambe, Ecuador.{lens} Groothandel vanuit Miami, Amsterdam en Kraków.',
+    vDesc: '{name}, een {colour} roos van onze kwekerij van 60+ ha in Cayambe, Ecuador.{lens} Groothandel vanuit Miami en Amsterdam.',
     vEyebrow: '{Colour} roos', vLens: ' Steellengtes {l} cm.',
     vP1: '{name} is een {colour} roos die we zelf kweken op onze kwekerij op 2.850 m aan de voet van de Cayambe-vulkaan in Ecuador. Sterke zon op de evenaar en koele nachten geven grote knoppen, stevige stelen en een intense kleur, het hele jaar door.',
     vP2: 'Welyflor is een familiebedrijf dat sinds 1995 rozen kweekt. {name} wordt op onze eigen kwekerij gesneden, gesorteerd en ingepakt, blijft in de koelketen en vliegt elke dag uit.',
-    vP3: 'Koop {name} in de groothandel uit onze voorraad in Miami voor Noord-Amerika, in Amsterdam voor Europa of in Kraków voor Polen, of koop FOB Quito via Welyflor Trade. Actuele beschikbaarheid, lengtes en prijzen staan in de webshop voor uw markt.',
+    vP3: 'Koop {name} in de groothandel uit onze voorraad in Miami voor Noord-Amerika of in Amsterdam voor Europa, of koop FOB Quito via Welyflor Trade. Actuele beschikbaarheid, lengtes en prijzen staan in de webshop voor uw markt.',
     fColour: 'Kleur', fLens: 'Steellengtes', fOrigin: 'Herkomst', fOriginV: 'Cayambe, Ecuador (2.850 m)', fGrower: 'Kweker', fGrowerV: 'Welyflor, familiebedrijf sinds 1995',
-    fStock: 'Voorraad', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'op aanvraag',
+    fStock: 'Voorraad', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'op aanvraag',
     related: 'Meer {colour} rozen', mia: 'Webshop Miami', ams: 'Webshop Amsterdam', src: 'Vraag het ons / sourcing op aanvraag', home: 'Welyflor homepage',
     markets: {
       miami: { title: 'Groothandel rozen in Miami – uit Ecuador | Welyflor',
@@ -82,24 +77,18 @@ const TX = {
         p: ['Ons Nederlandse team runt ons voorraadmagazijn aan de Meerlandenweg 33 in Amstelveen, dicht bij Schiphol en de bloemenhub Aalsmeer. Onze klanten bestellen uit actuele Europese voorraad en wij leveren in heel Europa.',
           'Via Welyflor Trade koopt u ook hele dozen: ingepakte dozen op voorraad bij IPH in Amsterdam, klaar om op uw vrachtwagen te laden, dozen onderweg vanuit Quito, of FOB Quito.',
           'Alle rozen komen van onze eigen kwekerij van 60+ hectare in Cayambe, Ecuador, familiebedrijf sinds 1995, met meer dan 100 soorten in elke kleur.'] },
-      krakow: { title: 'Groothandel rozen in Kraków – uit Ecuador | Welyflor',
-        desc: 'Groothandel in premium rozen uit Ecuador vanuit onze voorraad in Kraków. Elke dag verse aanvoer, eigen bezorging in heel Polen, dag en nacht online bestellen.',
-        h1: 'Groothandel rozen in <em>Kraków</em>', eyebrow: 'Polen',
-        p: ['Welyflor heeft voorraad in Kraków voor onze klanten in Polen, met elke dag verse aanvoer en eigen bezorging in het hele land.',
-          'De rozen komen van onze eigen kwekerij van 60+ hectare in Cayambe, Ecuador, familiebedrijf sinds 1995: meer dan 100 soorten in elke kleur en lengte.',
-          'Bestel dag en nacht online, of bel ons Poolse team op +48 514 909 019.'] },
     },
     popular: 'Populaire soorten',
   },
   pl: {
     vTitle: 'Róża {name} – hurtowo z Ekwadoru | Welyflor',
-    vDesc: '{name} – róża w kolorze: {colour}, z naszej plantacji 60+ ha w Cayambe w Ekwadorze.{lens} Hurtowo z Miami, Amsterdamu i Krakowa.',
+    vDesc: '{name} – róża w kolorze: {colour}, z naszej plantacji 60+ ha w Cayambe w Ekwadorze.{lens} Hurtowo z Miami i Amsterdamu.',
     vEyebrow: 'Róża · {Colour}', vLens: ' Długości łodyg {l} cm.',
     vP1: '{name} to róża w kolorze: {colour}, którą uprawiamy sami na naszej plantacji na wysokości 2850 m u stóp wulkanu Cayambe w Ekwadorze. Mocne słońce na równiku i chłodne noce dają duże pąki, mocne łodygi i intensywny kolor przez cały rok.',
     vP2: 'Welyflor to firma rodzinna, która uprawia róże od 1995 roku. {name} jest cięta, sortowana i pakowana na naszej własnej plantacji, przechowywana w łańcuchu chłodniczym i wysyłana samolotem każdego dnia.',
-    vP3: 'Kupuj {name} hurtowo z naszego magazynu w Miami (Ameryka Północna), w Amsterdamie (Europa) lub w Krakowie (Polska), albo FOB Quito przez Welyflor Trade. Aktualna dostępność, długości i ceny są w sklepie internetowym dla Państwa rynku.',
+    vP3: 'Kupuj {name} hurtowo z naszego magazynu w Miami (Ameryka Północna) lub w Amsterdamie (Europa), albo FOB Quito przez Welyflor Trade. Aktualna dostępność, długości i ceny są w sklepie internetowym dla Państwa rynku. Dla klientów w Polsce przygotowujemy oddział w <a class="link" href="krakow.html">Krakowie</a>; kontakt po polsku: +48 514 909 019.',
     fColour: 'Kolor', fLens: 'Długości łodyg', fOrigin: 'Pochodzenie', fOriginV: 'Cayambe, Ekwador (2850 m)', fGrower: 'Producent', fGrowerV: 'Welyflor, firma rodzinna od 1995 r.',
-    fStock: 'Magazyny', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'na zapytanie',
+    fStock: 'Magazyny', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'na zapytanie',
     related: 'Więcej róż w kolorze: {colour}', mia: 'Sklep Miami', ams: 'Sklep Amsterdam', src: 'Zapytaj nas / kwiaty na zamówienie', home: 'Strona główna Welyflor',
     markets: {
       miami: { title: 'Róże hurtowo w Miami – róże z Ekwadoru | Welyflor',
@@ -114,24 +103,24 @@ const TX = {
         p: ['Nasz holenderski zespół prowadzi magazyn przy Meerlandenweg 33 w Amstelveen, blisko lotniska Schiphol i centrum kwiatowego Aalsmeer. Nasi klienci zamawiają z aktualnych stanów europejskich, a my dostarczamy w całej Europie.',
           'Przez Welyflor Trade można też kupić całe pudła: spakowane pudła w magazynie IPH w Amsterdamie gotowe do załadunku na Państwa ciężarówkę, pudła w drodze z Quito lub FOB Quito.',
           'Wszystkie róże pochodzą z naszej własnej plantacji o powierzchni ponad 60 hektarów w Cayambe w Ekwadorze, firmy rodzinnej od 1995 roku, z ponad 100 odmianami w każdym kolorze.'] },
-      krakow: { title: 'Róże hurtowo w Krakowie – róże z Ekwadoru | Welyflor',
-        desc: 'Hurtowa sprzedaż róż premium z Ekwadoru z naszego magazynu w Krakowie. Świeże dostawy każdego dnia, własny transport w całej Polsce, zamówienia online.',
-        h1: 'Róże hurtowo w <em>Krakowie</em>', eyebrow: 'Polska',
-        p: ['Welyflor ma magazyn w Krakowie dla naszych klientów w Polsce, ze świeżymi dostawami każdego dnia i własnym transportem w całym kraju.',
-          'Róże pochodzą z naszej własnej plantacji o powierzchni ponad 60 hektarów w Cayambe w Ekwadorze, firmy rodzinnej od 1995 roku: ponad 100 odmian w każdym kolorze i długości.',
-          'Zamawiaj online w dzień i w nocy lub zadzwoń do naszego polskiego zespołu: +48 514 909 019.'] },
+      krakow: { title: 'Róże hurtowo Kraków – róże z Ekwadoru | Welyflor',
+        desc: 'Róże premium z Ekwadoru dla kwiaciarni i hurtowni w Krakowie i całej Polsce. Oddział w Krakowie w przygotowaniu. Kontakt po polsku: +48 514 909 019.',
+        h1: 'Róże hurtowo – <em>Kraków</em>', eyebrow: 'Polska',
+        p: ['Przygotowujemy oddział Welyflor w Krakowie dla kwiaciarni i hurtowni w Polsce. Już teraz mogą Państwo <a class="link" href="index.html#contact">zgłosić swoją firmę</a>.',
+          'Róże pochodzą z naszej własnej plantacji o powierzchni ponad 60 hektarów w Cayambe w Ekwadorze, firmy rodzinnej od 1995 roku: ponad 100 odmian w każdym kolorze i długościach od 40 do 90 cm.',
+          'Do czasu otwarcia zamówienia dla Polski uzgadniamy indywidualnie. Zadzwoń: <a class="link" href="tel:+48514909019">+48 514 909 019</a> lub przeczytaj więcej o <a class="link" href="krakow.html">Welyflor Kraków</a>.'] },
     },
     popular: 'Popularne odmiany',
   },
   de: {
     vTitle: 'Rose {name} – Großhandel aus Ecuador | Welyflor',
-    vDesc: '{name}, eine Rose in {colour} von unserer 60+ ha Farm in Cayambe, Ecuador.{lens} Großhandel ab Lager Miami, Amsterdam und Kraków.',
+    vDesc: '{name}, eine Rose in {colour} von unserer 60+ ha Farm in Cayambe, Ecuador.{lens} Großhandel ab Lager Miami und Amsterdam.',
     vEyebrow: 'Rose · {Colour}', vLens: ' Stiellängen {l} cm.',
     vP1: '{name} ist eine Rose in {colour}, die wir selbst auf unserer Farm auf 2.850 m am Fuß des Vulkans Cayambe in Ecuador anbauen. Starke Sonne am Äquator und kühle Nächte sorgen das ganze Jahr über für große Blüten, kräftige Stiele und intensive Farben.',
     vP2: 'Welyflor ist ein Familienunternehmen, das seit 1995 Rosen anbaut. {name} wird auf unserer eigenen Farm geschnitten, sortiert und verpackt, bleibt in der Kühlkette und wird jeden Tag ausgeflogen.',
-    vP3: 'Kaufen Sie {name} im Großhandel aus unserem Lager in Miami für Nordamerika, in Amsterdam für Europa oder in Kraków für Polen, oder FOB Quito über Welyflor Trade. Aktuelle Verfügbarkeit, Längen und Preise finden Sie im Webshop für Ihren Markt.',
+    vP3: 'Kaufen Sie {name} im Großhandel aus unserem Lager in Miami für Nordamerika oder in Amsterdam für Europa, oder FOB Quito über Welyflor Trade. Aktuelle Verfügbarkeit, Längen und Preise finden Sie im Webshop für Ihren Markt.',
     fColour: 'Farbe', fLens: 'Stiellängen', fOrigin: 'Herkunft', fOriginV: 'Cayambe, Ecuador (2.850 m)', fGrower: 'Erzeuger', fGrowerV: 'Welyflor, Familienunternehmen seit 1995',
-    fStock: 'Lager', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'auf Anfrage',
+    fStock: 'Lager', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'auf Anfrage',
     related: 'Weitere Rosen in {colour}', mia: 'Webshop Miami', ams: 'Webshop Amsterdam', src: 'Fragen Sie uns / Beschaffung auf Anfrage', home: 'Welyflor Startseite',
     markets: {
       miami: { title: 'Rosen-Großhandel in Miami – Rosen aus Ecuador | Welyflor',
@@ -146,24 +135,18 @@ const TX = {
         p: ['Unser niederländisches Team betreibt unser Lager am Meerlandenweg 33 in Amstelveen, nahe Schiphol und dem Blumenzentrum Aalsmeer. Unsere Kunden bestellen aus dem aktuellen europäischen Bestand, und wir liefern in ganz Europa.',
           'Über Welyflor Trade kaufen Sie auch ganze Kartons: gepackte Kartons auf Lager bei IPH in Amsterdam, bereit zum Verladen auf Ihren LKW, Kartons unterwegs aus Quito oder FOB Quito.',
           'Alle Rosen stammen von unserer eigenen Farm mit über 60 Hektar in Cayambe, Ecuador, Familienunternehmen seit 1995, mit mehr als 100 Sorten in jeder Farbe.'] },
-      krakow: { title: 'Rosen-Großhandel in Kraków – Rosen aus Ecuador | Welyflor',
-        desc: 'Premium-Rosen aus Ecuador im Großhandel aus unserem Lager in Kraków. Jeden Tag frische Ware, eigene Lieferung in ganz Polen, Tag und Nacht online bestellen.',
-        h1: 'Rosen-Großhandel in <em>Kraków</em>', eyebrow: 'Polen',
-        p: ['Welyflor hat ein Lager in Kraków für unsere Kunden in Polen, mit jeden Tag frischer Ware und eigener Lieferung im ganzen Land.',
-          'Die Rosen stammen von unserer eigenen Farm mit über 60 Hektar in Cayambe, Ecuador, Familienunternehmen seit 1995: mehr als 100 Sorten in jeder Farbe und Länge.',
-          'Bestellen Sie Tag und Nacht online oder rufen Sie unser polnisches Team an: +48 514 909 019.'] },
     },
     popular: 'Beliebte Sorten',
   },
   fr: {
     vTitle: 'Rose {name} – en gros d’Équateur | Welyflor',
-    vDesc: '{name}, une rose {colour} de notre ferme de 60+ ha à Cayambe, en Équateur.{lens} En gros depuis Miami, Amsterdam et Kraków.',
+    vDesc: '{name}, une rose {colour} de notre ferme de 60+ ha à Cayambe, en Équateur.{lens} En gros depuis Miami et Amsterdam.',
     vEyebrow: 'Rose · {Colour}', vLens: ' Longueurs de tige {l} cm.',
     vP1: '{name} est une rose {colour} que nous cultivons nous-mêmes dans notre ferme à 2 850 m au pied du volcan Cayambe, en Équateur. Le soleil intense de l’équateur et les nuits fraîches donnent de grosses têtes, des tiges solides et une couleur intense toute l’année.',
     vP2: 'Welyflor est une entreprise familiale qui cultive des roses depuis 1995. {name} est coupée, triée et emballée dans notre propre ferme, conservée dans la chaîne du froid et expédiée par avion chaque jour.',
-    vP3: 'Achetez {name} en gros depuis notre stock à Miami pour l’Amérique du Nord, à Amsterdam pour l’Europe ou à Kraków pour la Pologne, ou FOB Quito via Welyflor Trade. Disponibilités, longueurs et prix en direct dans la boutique en ligne de votre marché.',
+    vP3: 'Achetez {name} en gros depuis notre stock à Miami pour l’Amérique du Nord ou à Amsterdam pour l’Europe, ou FOB Quito via Welyflor Trade. Disponibilités, longueurs et prix en direct dans la boutique en ligne de votre marché.',
     fColour: 'Couleur', fLens: 'Longueurs de tige', fOrigin: 'Origine', fOriginV: 'Cayambe, Équateur (2 850 m)', fGrower: 'Producteur', fGrowerV: 'Welyflor, entreprise familiale depuis 1995',
-    fStock: 'Stock', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'sur demande',
+    fStock: 'Stock', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'sur demande',
     related: 'Autres roses {colour}', mia: 'Boutique Miami', ams: 'Boutique Amsterdam', src: 'Demandez-nous / sourcing sur demande', home: 'Accueil Welyflor',
     markets: {
       miami: { title: 'Roses en gros à Miami – roses d’Équateur | Welyflor',
@@ -178,24 +161,18 @@ const TX = {
         p: ['Notre équipe néerlandaise gère notre entrepôt au Meerlandenweg 33 à Amstelveen, près de Schiphol et du centre floral d’Aalsmeer. Nos clients commandent sur le stock européen en direct et nous livrons dans toute l’Europe.',
           'Avec Welyflor Trade, vous pouvez aussi acheter des cartons entiers : cartons emballés en stock chez IPH à Amsterdam, prêts à charger sur votre camion, cartons en transit depuis Quito, ou FOB Quito.',
           'Toutes les roses viennent de notre propre ferme de plus de 60 hectares à Cayambe, en Équateur, entreprise familiale depuis 1995, avec plus de 100 variétés de toutes les couleurs.'] },
-      krakow: { title: 'Roses en gros à Kraków – roses d’Équateur | Welyflor',
-        desc: 'Roses premium d’Équateur en gros depuis notre stock à Kraków. Approvisionnement frais chaque jour, notre propre livraison dans toute la Pologne.',
-        h1: 'Roses en gros à <em>Kraków</em>', eyebrow: 'Pologne',
-        p: ['Welyflor dispose d’un stock à Kraków pour nos clients en Pologne, avec un approvisionnement frais chaque jour et notre propre livraison dans tout le pays.',
-          'Les roses viennent de notre propre ferme de plus de 60 hectares à Cayambe, en Équateur, entreprise familiale depuis 1995 : plus de 100 variétés de toutes couleurs et longueurs.',
-          'Commandez en ligne jour et nuit, ou appelez notre équipe polonaise au +48 514 909 019.'] },
     },
     popular: 'Variétés populaires',
   },
   es: {
     vTitle: 'Rosa {name} – al por mayor desde Ecuador | Welyflor',
-    vDesc: '{name}, una rosa {colour} de nuestra finca de 60+ ha en Cayambe, Ecuador.{lens} Al por mayor desde Miami, Ámsterdam y Kraków.',
+    vDesc: '{name}, una rosa {colour} de nuestra finca de 60+ ha en Cayambe, Ecuador.{lens} Al por mayor desde Miami y Ámsterdam.',
     vEyebrow: 'Rosa · {Colour}', vLens: ' Largos de tallo {l} cm.',
     vP1: '{name} es una rosa {colour} que cultivamos nosotros mismos en nuestra finca a 2.850 m, a los pies del volcán Cayambe en Ecuador. El sol fuerte de la línea ecuatorial y las noches frías dan botones grandes, tallos fuertes y un color intenso todo el año.',
     vP2: 'Welyflor es una empresa familiar que cultiva rosas desde 1995. {name} se corta, clasifica y empaca en nuestra propia finca, se mantiene en la cadena de frío y sale en avión todos los días.',
-    vP3: 'Compre {name} al por mayor desde nuestro stock en Miami para Norteamérica, en Ámsterdam para Europa o en Kraków para Polonia, o FOB Quito a través de Welyflor Trade. Disponibilidad, largos y precios en vivo en la tienda en línea de su mercado.',
+    vP3: 'Compre {name} al por mayor desde nuestro stock en Miami para Norteamérica o en Ámsterdam para Europa, o FOB Quito a través de Welyflor Trade. Disponibilidad, largos y precios en vivo en la tienda en línea de su mercado.',
     fColour: 'Color', fLens: 'Largos de tallo', fOrigin: 'Origen', fOriginV: 'Cayambe, Ecuador (2.850 m)', fGrower: 'Productor', fGrowerV: 'Welyflor, empresa familiar desde 1995',
-    fStock: 'Stock', fStockV: 'Miami · Ámsterdam · Kraków · FOB Quito', fLensNone: 'a pedido',
+    fStock: 'Stock', fStockV: 'Miami · Ámsterdam · FOB Quito', fLensNone: 'a pedido',
     related: 'Más rosas {colour}', mia: 'Tienda Miami', ams: 'Tienda Ámsterdam', src: 'Consúltenos / búsqueda a pedido', home: 'Inicio Welyflor',
     markets: {
       miami: { title: 'Rosas al por mayor en Miami – de Ecuador | Welyflor',
@@ -210,24 +187,18 @@ const TX = {
         p: ['Nuestro equipo holandés dirige nuestro almacén en Meerlandenweg 33, Amstelveen, cerca de Schiphol y del centro floral de Aalsmeer. Nuestros clientes compran del stock europeo en vivo y entregamos en toda Europa.',
           'Con Welyflor Trade también puede comprar cajas completas: cajas empacadas en inventario en IPH en Ámsterdam, listas para cargar en su camión, cajas en tránsito desde Quito, o FOB Quito.',
           'Todas las rosas vienen de nuestra propia finca de más de 60 hectáreas en Cayambe, Ecuador, empresa familiar desde 1995, con más de 100 variedades en todos los colores.'] },
-      krakow: { title: 'Rosas al por mayor en Kraków – de Ecuador | Welyflor',
-        desc: 'Rosas premium de Ecuador al por mayor desde nuestro stock en Kraków. Producto fresco todos los días, reparto propio en toda Polonia, pedidos en línea.',
-        h1: 'Rosas al por mayor en <em>Kraków</em>', eyebrow: 'Polonia',
-        p: ['Welyflor tiene stock en Kraków para nuestros clientes en Polonia, con producto fresco todos los días y reparto propio en todo el país.',
-          'Las rosas vienen de nuestra propia finca de más de 60 hectáreas en Cayambe, Ecuador, empresa familiar desde 1995: más de 100 variedades en todos los colores y largos.',
-          'Haga su pedido en línea de día y de noche, o llame a nuestro equipo en Polonia: +48 514 909 019.'] },
     },
     popular: 'Variedades populares',
   },
   it: {
     vTitle: 'Rosa {name} – all’ingrosso dall’Ecuador | Welyflor',
-    vDesc: '{name}, una rosa {colour} dalla nostra azienda di 60+ ha a Cayambe, Ecuador.{lens} All’ingrosso da Miami, Amsterdam e Kraków.',
+    vDesc: '{name}, una rosa {colour} dalla nostra azienda di 60+ ha a Cayambe, Ecuador.{lens} All’ingrosso da Miami e Amsterdam.',
     vEyebrow: 'Rosa · {Colour}', vLens: ' Lunghezze stelo {l} cm.',
     vP1: '{name} è una rosa {colour} che coltiviamo noi stessi nella nostra azienda a 2.850 m ai piedi del vulcano Cayambe, in Ecuador. Il sole forte dell’equatore e le notti fresche danno boccioli grandi, steli robusti e un colore intenso tutto l’anno.',
     vP2: 'Welyflor è un’azienda di famiglia che coltiva rose dal 1995. {name} viene tagliata, selezionata e confezionata nella nostra azienda, mantenuta nella catena del freddo e spedita in aereo ogni giorno.',
-    vP3: 'Acquista {name} all’ingrosso dal nostro stock a Miami per il Nord America, ad Amsterdam per l’Europa o a Kraków per la Polonia, oppure FOB Quito tramite Welyflor Trade. Disponibilità, lunghezze e prezzi aggiornati nel webshop del tuo mercato.',
+    vP3: 'Acquista {name} all’ingrosso dal nostro stock a Miami per il Nord America o ad Amsterdam per l’Europa, oppure FOB Quito tramite Welyflor Trade. Disponibilità, lunghezze e prezzi aggiornati nel webshop del tuo mercato.',
     fColour: 'Colore', fLens: 'Lunghezze stelo', fOrigin: 'Origine', fOriginV: 'Cayambe, Ecuador (2.850 m)', fGrower: 'Produttore', fGrowerV: 'Welyflor, azienda di famiglia dal 1995',
-    fStock: 'Stock', fStockV: 'Miami · Amsterdam · Kraków · FOB Quito', fLensNone: 'su richiesta',
+    fStock: 'Stock', fStockV: 'Miami · Amsterdam · FOB Quito', fLensNone: 'su richiesta',
     related: 'Altre rose {colour}', mia: 'Webshop Miami', ams: 'Webshop Amsterdam', src: 'Chiedici / ricerca su richiesta', home: 'Home Welyflor',
     markets: {
       miami: { title: 'Rose all’ingrosso a Miami – dall’Ecuador | Welyflor',
@@ -242,12 +213,6 @@ const TX = {
         p: ['Il nostro team olandese gestisce il nostro magazzino in Meerlandenweg 33 ad Amstelveen, vicino a Schiphol e al polo dei fiori di Aalsmeer. I nostri clienti ordinano dallo stock europeo aggiornato e consegniamo in tutta Europa.',
           'Con Welyflor Trade puoi anche acquistare scatole intere: scatole confezionate in magazzino presso IPH ad Amsterdam, pronte da caricare sul tuo camion, scatole in transito da Quito, oppure FOB Quito.',
           'Tutte le rose provengono dalla nostra azienda di oltre 60 ettari a Cayambe, Ecuador, azienda di famiglia dal 1995, con più di 100 varietà in ogni colore.'] },
-      krakow: { title: 'Rose all’ingrosso a Kraków – dall’Ecuador | Welyflor',
-        desc: 'Rose premium dall’Ecuador all’ingrosso dal nostro stock a Kraków. Rifornimento fresco ogni giorno, consegna propria in tutta la Polonia, ordini online.',
-        h1: 'Rose all’ingrosso a <em>Kraków</em>', eyebrow: 'Polonia',
-        p: ['Welyflor ha uno stock a Kraków per i nostri clienti in Polonia, con rifornimento fresco ogni giorno e consegna propria in tutto il paese.',
-          'Le rose provengono dalla nostra azienda di oltre 60 ettari a Cayambe, Ecuador, azienda di famiglia dal 1995: più di 100 varietà in ogni colore e lunghezza.',
-          'Ordina online giorno e notte, oppure chiama il nostro team polacco al +48 514 909 019.'] },
     },
     popular: 'Varietà popolari',
   },
@@ -268,11 +233,10 @@ function seoHead(head, { lang, file, title, desc, ld }) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/\sdata-path="[^"]*"/, ` data-path="${file}"`);
-  const alt = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlOf(l, file)}">`).join('\n');
+  const alt = altLinks(lang, file);
   const block = `<!--seo: generated by tools/seo-pages.mjs-->
 <link rel="canonical" href="${urlOf(lang, file)}">
 ${alt}
-<link rel="alternate" hreflang="x-default" href="${urlOf('en', file)}">
 <meta name="theme-color" content="#1d2a22">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Welyflor">
@@ -284,6 +248,7 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld.json)}</script>
 <!--/seo-->`;
+  h = noticeAttrs(h, lang, file);
   return h.replace('</head>', block + '\n</head>');
 }
 function page(lang, s, meta, body) {
@@ -329,6 +294,14 @@ for (const lang of LANGS) {
     fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title, desc, ld }, body));
     files.push([lang, file, '0.6']);
   }
+  if (lang !== 'pl') { // Kraków page: Polish only; here a short notice with a link to it
+    const file = 'wholesale-roses-krakow.html', core = fs.readFileSync(path.join(dir, 'krakow.html'), 'utf8');
+    const title = core.match(/<title>([\s\S]*?)<\/title>/)[1], desc = core.match(/<meta name="description" content="([^"]*)"/)[1];
+    const body = core.match(/<main class="page-hero">[\s\S]*?<\/main>/)[0].replace(/pl\/krakow\.html/, 'pl/wholesale-roses-krakow.html');
+    const ld = { image: SITE + 'assets/img/og-image.jpg', json: { '@context': 'https://schema.org', '@type': 'WebPage', name: title } };
+    fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title, desc, ld }, body));
+    files.push([lang, file, '0']);
+  }
   for (const [key, m] of Object.entries(t.markets)) {
     const file = `wholesale-roses-${key}.html`;
     const pop = POPULAR.map((n) => CAT.find((c) => c.name === n)).filter(Boolean);
@@ -349,10 +322,10 @@ for (const lang of LANGS) {
 const sm = path.join(D, 'sitemap.xml'); let xml = fs.readFileSync(sm, 'utf8').replace(/<!--seo-pages-->[\s\S]*?<!--\/seo-pages-->\n?/, '');
 const today = new Date().toISOString().slice(0, 10); const add = ['<!--seo-pages-->'];
 for (const [lang, file, prio] of files) {
+  if (PL_ONLY(file) && lang !== 'pl') continue; // noindex notice pages
   add.push(`<url><loc>${urlOf(lang, file)}</loc><lastmod>${today}</lastmod><priority>${prio}</priority>`);
-  for (const l of LANGS) add.push(`  <xhtml:link rel="alternate" hreflang="${l}" href="${urlOf(l, file)}"/>`);
-  add.push(`  <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf('en', file)}"/></url>`);
+  add.push(sitemapAlts(file));
 }
 add.push('<!--/seo-pages-->');
 fs.writeFileSync(sm, xml.replace('</urlset>', add.join('\n') + '\n</urlset>'));
-console.log(`built ${files.length} search landing pages (${CAT.length} varieties + 3 markets, ${LANGS.length} languages); linked from menu/footer/catalog, listed in sitemap.xml`);
+console.log(`built ${files.length} search landing pages (${CAT.length} varieties + markets, ${LANGS.length} languages; Kraków in Polish only); linked from menu/footer/catalog, listed in sitemap.xml`);

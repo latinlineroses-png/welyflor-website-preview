@@ -58,6 +58,15 @@ const APPS = process.env.WF_APPS === 'staging'
 }
 // cache busting: Cloudflare's edge keeps assets for hours, so each own .js/.css link gets ?v=<content hash>
 const VER = {};
+// variety photos keep their file name when they get a new crop, so they carry ?v=<content hash> too (pages + catalog.js)
+const PHOTO = {};
+const CATALOG = path.join(OUT, 'assets', 'img', 'catalog');
+for (const n of fs.readdirSync(CATALOG)) PHOTO[n] = crypto.createHash('sha256').update(fs.readFileSync(path.join(CATALOG, n))).digest('hex').slice(0, 10);
+const photoVer = (s) => s.replace(/("(?:\.\.\/)*assets\/img\/catalog\/)([a-z0-9-]+\.jpg)"/g, (m, a, n) => PHOTO[n] ? `${a}${n}?v=${PHOTO[n]}"` : m);
+{
+  const cj = path.join(OUT, 'assets', 'catalog.js');
+  fs.writeFileSync(cj, photoVer(fs.readFileSync(cj, 'utf8')));
+}
 for (const n of fs.readdirSync(path.join(OUT, 'assets'))) {
   if (/\.(js|css)$/.test(n)) VER[n] = crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, 'assets', n))).digest('hex').slice(0, 10);
 }
@@ -82,6 +91,7 @@ for (const f of htmlFiles) {
     return a + q + (rest || '') + '"';
   });
   h = h.replace(/(\s(?:src|href)=")((?:\.\.\/)*assets\/)([a-z0-9._-]+\.(?:js|css))"/gi, (m, a, dir, n) => VER[n] ? `${a}${dir}${n}?v=${VER[n]}"` : m);
+  h = photoVer(h);
   fs.writeFileSync(f, h);
 }
 log(`${htmlFiles.length} HTML files, preview noindex meta removed from ${stripped}`);

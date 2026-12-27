@@ -13,11 +13,13 @@
 //     canonical, hreflang, og:url, JSON-LD, sitemap and relative links, so Google never sees a redirecting canonical
 //  4. writes robots.txt, sitemap.xml (from the pages' own canonical + hreflang tags), _headers, _redirects
 //     (old WordPress URLs, target checked to exist, else a safe fallback), _routes.json and 404.html
+//  5. gives each page assets/i18n.<lang>.js (English + its own language) instead of all languages in assets/i18n.js
 // The source files are never modified. Re-run is idempotent (dist/ is deleted first).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import crypto from 'node:crypto';
+import { splitI18n, useOwnLanguage } from './lib/i18n-split.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CF = path.join(ROOT, 'cloudflare');
@@ -67,6 +69,10 @@ const photoVer = (s) => s.replace(/("(?:\.\.\/)*assets\/img\/catalog\/)([a-z0-9-
   const cj = path.join(OUT, 'assets', 'catalog.js');
   fs.writeFileSync(cj, photoVer(fs.readFileSync(cj, 'utf8')));
 }
+// one script per language; assets/i18n.js itself stays for pages that are still cached
+for (const [lang, js] of Object.entries(splitI18n(fs.readFileSync(path.join(OUT, 'assets', 'i18n.js'), 'utf8')))) {
+  fs.writeFileSync(path.join(OUT, 'assets', `i18n.${lang}.js`), js);
+}
 for (const n of fs.readdirSync(path.join(OUT, 'assets'))) {
   if (/\.(js|css)$/.test(n)) VER[n] = crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, 'assets', n))).digest('hex').slice(0, 10);
 }
@@ -90,6 +96,7 @@ for (const f of htmlFiles) {
     const q = pretty(p) || './'; // index.html -> ./ , ../index.html -> ../ , catalog.html -> catalog
     return a + q + (rest || '') + '"';
   });
+  h = useOwnLanguage(h, path.relative(OUT, f));
   h = h.replace(/(\s(?:src|href)=")((?:\.\.\/)*assets\/)([a-z0-9._-]+\.(?:js|css))"/gi, (m, a, dir, n) => VER[n] ? `${a}${dir}${n}?v=${VER[n]}"` : m);
   h = photoVer(h);
   fs.writeFileSync(f, h);

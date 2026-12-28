@@ -339,7 +339,7 @@ for (const lang of LANGS) {
   <h2 class="seo-h2">${t.popular}</h2>
   <div class="cat-grid">${pop.map((x) => card(x, root, lang)).join('')}</div>
 </main>`;
-    const ld = { image: SITE + 'assets/img/og-image.jpg', json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, [['Welyflor', ''], [m.h1.replace(/<[^>]+>/g, ''), file]])] } };
+    const ld = { image: SITE + 'assets/img/og-quito.jpg', json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, [['Welyflor', ''], [m.h1.replace(/<[^>]+>/g, ''), file]])] } };
     fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title: m.title, desc: m.desc, ld }, body));
     files.push([lang, file, '0.8']);
   }

@@ -30,8 +30,8 @@ T.en = {
 
 T.nl = {
   'lang.label': 'Taal', 'lang.other': 'Overig', 'lang.otherAria': 'Andere talen',
-  'title.home': 'Groothandel rozen uit Ecuador – Miami, Amsterdam, Kraków | Welyflor',
-  'desc.home': 'Groothandel in premium rozen van onze eigen kwekerij van 60+ ha in Ecuador, familiebedrijf sinds 1995. Voorraad in Miami, Amsterdam, Kraków. Bestel 24/7 online.',
+  'title.home': 'Groothandel rozen van onze kwekerij – Quito, Ecuador | Welyflor',
+  'desc.home': 'Eigen rozenkwekerij bij Quito, Ecuador. Familiebedrijf sinds 1995, 60+ ha premium rozen. Voorraad in Miami, Amsterdam, Kraków. Bestel 24/7 online.',
   'title.catalog': 'Rozencatalogus — Welyflor', 'desc.catalog': 'De volledige rozencatalogus van Welyflor: elke soort die we produceren, per kleur. Live beschikbaarheid en prijzen in de webshops van Miami, Amsterdam, Kraków.',
   'title.krakow': 'Welyflor Kraków — verse rozen in Polen', 'desc.krakow': 'Welyflor Kraków: premium rozen uit Ecuador en ons partnerassortiment uit lokale voorraad, geleverd in heel Polen.',
   'title.privacy': 'Privacybeleid — Welyflor', 'desc.privacy': 'Hoe Welyflor B.V. persoonsgegevens verzamelt, gebruikt en beschermt, en wat je rechten zijn.',
@@ -126,8 +126,8 @@ T.nl = {
 
 T.pl = {
   'lang.label': 'Język', 'lang.other': 'Inne', 'lang.otherAria': 'Inne języki',
-  'title.home': 'Róże hurtowo z Ekwadoru – Miami, Amsterdam, Kraków | Welyflor',
-  'desc.home': 'Hurtowa sprzedaż róż premium z naszej rodzinnej plantacji 60+ ha w Ekwadorze, od 1995 r. Magazyny w Miami, Amsterdamie i Krakowie. Zamawiaj online 24/7.',
+  'title.home': 'Róże hurtowo z naszej plantacji – Quito, Ekwador | Welyflor',
+  'desc.home': 'Rodzinna plantacja róż koło Quito w Ekwadorze, od 1995 r. 60+ ha róż premium w hurcie. Magazyny w Miami, Amsterdamie i Krakowie. Zamawiaj online 24/7.',
   'title.catalog': 'Katalog róż — Welyflor', 'desc.catalog': 'Pełny katalog róż Welyflor: wszystkie odmiany, które uprawiamy, według koloru. Aktualna dostępność i ceny w sklepach online w Miami, Amsterdamie i Krakowie.',
   'title.krakow': 'Welyflor Kraków — świeże róże w Polsce', 'desc.krakow': 'Welyflor Kraków: róże premium z Ekwadoru i asortyment naszych partnerów z lokalnego magazynu, z dostawą w całej Polsce.',
   'title.privacy': 'Polityka prywatności — Welyflor', 'desc.privacy': 'Jak Welyflor B.V. zbiera, wykorzystuje i chroni dane osobowe oraz jakie prawa Państwu przysługują.',
@@ -222,8 +222,8 @@ T.pl = {
 
 T.es = {
   'lang.label': 'Idioma', 'lang.other': 'Otros', 'lang.otherAria': 'Otros idiomas',
-  'title.home': 'Rosas al por mayor de Ecuador – Miami, Ámsterdam, Kraków | Welyflor',
-  'desc.home': 'Rosas premium al por mayor de nuestra finca familiar de más de 60 ha en Ecuador, desde 1995. Stock en Miami, Ámsterdam y Kraków. Pida en línea 24/7.',
+  'title.home': 'Rosas al por mayor de nuestra finca – Quito, Ecuador | Welyflor',
+  'desc.home': 'Finca familiar de rosas cerca de Quito, Ecuador, desde 1995. Más de 60 ha de rosas premium al por mayor. Stock en Miami, Ámsterdam y Kraków. Pida en línea 24/7.',
   'title.catalog': 'Catálogo de rosas — Welyflor', 'desc.catalog': 'Catálogo completo de rosas Welyflor: todas nuestras variedades, por color. Disponibilidad y precios en vivo en las tiendas online de Miami, Ámsterdam y Kraków.',
   'title.krakow': 'Welyflor Kraków — rosas frescas en Polonia', 'desc.krakow': 'Welyflor Kraków: rosas premium de Ecuador y la gama de nuestros socios desde stock local, con entrega en toda Polonia.',
   'title.privacy': 'Política de privacidad — Welyflor', 'desc.privacy': 'Cómo Welyflor B.V. recopila, utiliza y protege los datos personales, y cuáles son sus derechos.',
@@ -318,8 +318,8 @@ T.es = {
 
 T.de = {
   'lang.label': 'Sprache', 'lang.other': 'Andere', 'lang.otherAria': 'Weitere Sprachen',
-  'title.home': 'Rosen-Großhandel aus Ecuador – Miami, Amsterdam, Kraków | Welyflor',
-  'desc.home': 'Premium-Rosen im Großhandel von unserer 60+ ha Familienfarm in Ecuador, seit 1995. Lager in Miami, Amsterdam und Kraków. Rund um die Uhr online bestellen.',
+  'title.home': 'Rosen-Großhandel ab eigener Farm – Quito, Ecuador | Welyflor',
+  'desc.home': 'Familiengeführte Rosenfarm bei Quito, Ecuador, seit 1995. 60+ ha Premium-Rosen im Großhandel. Lager in Miami, Amsterdam und Kraków. Online bestellen 24/7.',
   'title.catalog': 'Rosenkatalog — Welyflor', 'desc.catalog': 'Der komplette Welyflor-Rosenkatalog: alle Sorten, die wir anbauen, nach Farbe. Live-Verfügbarkeit und Preise in den Webshops Miami, Amsterdam und Kraków.',
   'title.krakow': 'Welyflor Kraków — frische Rosen in Polen', 'desc.krakow': 'Welyflor Kraków: Premium-Rosen aus Ecuador und das Sortiment unserer Partner aus lokalem Bestand, geliefert in ganz Polen.',
   'title.privacy': 'Datenschutzerklärung — Welyflor', 'desc.privacy': 'Wie Welyflor B.V. personenbezogene Daten erhebt, nutzt und schützt und welche Rechte Sie haben.',
@@ -414,8 +414,8 @@ T.de = {
 
 T.fr = {
   'lang.label': 'Langue', 'lang.other': 'Autres', 'lang.otherAria': 'Autres langues',
-  'title.home': 'Roses en gros d’Équateur – Miami, Amsterdam, Kraków | Welyflor',
-  'desc.home': 'Roses premium en gros de notre ferme familiale de 60+ ha en Équateur, depuis 1995. Stock à Miami, Amsterdam et Kraków. Commandez en ligne 24h/24.',
+  'title.home': 'Roses en gros de notre ferme – Quito, Équateur | Welyflor',
+  'desc.home': 'Ferme de roses familiale près de Quito, en Équateur, depuis 1995. 60+ ha de roses premium en gros. Stock à Miami, Amsterdam et Kraków. Commandez en ligne 24h/24.',
   'title.catalog': 'Catalogue de roses — Welyflor', 'desc.catalog': 'Catalogue complet des roses Welyflor : toutes nos variétés, par couleur. Stock et prix en direct dans les boutiques en ligne de Miami, Amsterdam et Kraków.',
   'title.krakow': 'Welyflor Kraków — roses fraîches en Pologne', 'desc.krakow': 'Welyflor Kraków : roses premium d’Équateur et la gamme de nos partenaires en stock local, livrées dans toute la Pologne.',
   'title.privacy': 'Politique de confidentialité — Welyflor', 'desc.privacy': 'Comment Welyflor B.V. collecte, utilise et protège les données personnelles, et quels sont vos droits.',
@@ -510,8 +510,8 @@ T.fr = {
 
 T.it = {
   'lang.label': 'Lingua', 'lang.other': 'Altre', 'lang.otherAria': 'Altre lingue',
-  'title.home': 'Rose all’ingrosso dall’Ecuador – Miami, Amsterdam, Kraków | Welyflor',
-  'desc.home': 'Rose premium all’ingrosso dalla nostra azienda di famiglia di oltre 60 ha in Ecuador, dal 1995. Stock a Miami, Amsterdam e Kraków. Ordina online 24/7.',
+  'title.home': 'Rose all’ingrosso dalla nostra azienda – Quito, Ecuador | Welyflor',
+  'desc.home': 'Azienda di rose di famiglia vicino a Quito, Ecuador, dal 1995. Oltre 60 ha di rose premium all’ingrosso. Stock a Miami, Amsterdam e Kraków. Ordina online 24/7.',
   'title.catalog': 'Catalogo rose — Welyflor', 'desc.catalog': 'Catalogo completo delle rose Welyflor: tutte le nostre varietà, per colore. Disponibilità e prezzi in tempo reale nei negozi online di Miami, Amsterdam, Kraków.',
   'title.krakow': 'Welyflor Kraków — rose fresche in Polonia', 'desc.krakow': 'Welyflor Kraków: rose premium dall’Ecuador e la gamma dei nostri partner da stock locale, con consegna in tutta la Polonia.',
   'title.privacy': 'Informativa sulla privacy — Welyflor', 'desc.privacy': 'Come Welyflor B.V. raccoglie, utilizza e protegge i dati personali e quali sono i vostri diritti.',

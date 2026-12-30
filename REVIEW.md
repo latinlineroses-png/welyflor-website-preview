@@ -2,12 +2,15 @@
 
 Preview: `python3 -m http.server 8766 -d ~/Downloads/welyflor-website/new` → http://localhost:8766
 Public team preview (owner option A 2026-11-30): https://latinlineroses-png.github.io/welyflor-website-preview/ - update with tools/publish-preview.sh
-Kraków is VISIBLE (owner 2026-11-30): data-krakow="on". To hide again: set "off" in index.html and run python3 tools/build-pages.py
+Kraków is promoted on the POLISH pages only (owner 2026-12-25): texts in tools/krakow-pl.fragments.html, tools/krakow-pl.body.html,
+  T.pl in assets/i18n.js and the `pl` block of tools/seo-pages.mjs. The other languages have no Kraków in the HTML; /krakow and
+  /wholesale-roses-krakow in those languages are a noindex notice with a link to the Polish page (tools/poland.mjs).
+  Check: `node cloudflare/test/krakow-check.mjs dist`
 
 ## To confirm / fill in
 - Miami warehouse = Logiztik Alliance, 1800 NW 89th Place, Doral FL 33172 (from logiztik.com, owner 2026-11-30)
 - Welyflor Trade (Holland box webshop) URL: fill SHOPS.trade in assets/main.js
-- Kraków: webshop URL (button has data-todo), address, email, delivery days
+- Kraków: opening date, address, delivery days, webshop: add to the Polish texts only when they really run
 - Old site also claimed Rainforest Alliance + FlorEcuador certification: add to Sustainability if still valid
 - "Account set up within one working day" and "buyer replies within one working day": OK as promises?
 - Sourcing chips (hydrangea, alstroemeria, tinted…): adjust to what we really offer

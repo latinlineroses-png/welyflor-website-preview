@@ -78,6 +78,7 @@ for (const f of htmlFiles) {
   const before = h.length;
   h = h.replace(/[ \t]*<meta name="robots" content="noindex, nofollow">\r?\n?/g, '');
   if (h.length !== before) stripped++;
+  h = h.replace(/[ \t]*<!--\/?pl-(?:only|body)[^>]*-->\r?\n?/g, ''); // empty Poland markers
   h = h.split('https://bunch.welyflor.com/').join(APPS.bunch);
   // self-hosted fonts instead of Google Fonts (no visitor IP to Google: GDPR, LG Muenchen 3 O 17493/20)
   const up = '../'.repeat(path.relative(OUT, f).split(path.sep).length - 1);
@@ -88,6 +89,8 @@ for (const f of htmlFiles) {
     const need = HEAD_FONTS.filter((n) => n.includes('-normal-') || h1.includes('<em>'));
     h = h.replace(`<link rel="stylesheet" href="${up}assets/fonts/fonts.css">`, (m) => need.map((n) => `<link rel="preload" href="${up}assets/fonts/${n}" as="font" type="font/woff2" crossorigin>\n`).join('') + m);
   }
+  // the Trade buttons have their real address in the HTML too (assets/main.js sets the same one), so crawlers can follow them
+  h = h.replace(/href="[^"]*#welyflor-trade"([^>]*?) data-shop="trade"/g, `href="${APPS.trade}" target="_blank" rel="noopener"$1 data-shop="trade"`);
   // absolute own URLs (canonical, hreflang, og:url, JSON-LD, language links)
   h = h.replace(/https:\/\/www\.welyflor\.com\/([A-Za-z0-9_\-\/]*?(?:index)?\.html)(?=[#?"'\s<\\])/g, (m, p) => ORIGIN + '/' + pretty(p));
   // relative links/attributes to own pages: href="catalog.html", href="../index.html#x", data-path="catalog.html"
@@ -139,6 +142,9 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
     e.alts.map(([l, u]) => `\n  <xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('') +
     (e.photo ? `\n  <image:image><image:loc>${ORIGIN}/${esc(e.photo)}</image:loc></image:image>` : '') + '</url>').join('\n') + '\n</urlset>\n');
 log(`sitemap.xml: ${entries.length} URLs`);
+
+// 4b2. llms.txt: short plain-text guide to the site for AI assistants (public facts and links only)
+if (fs.existsSync(path.join(CF, 'llms.txt'))) fs.copyFileSync(path.join(CF, 'llms.txt'), path.join(OUT, 'llms.txt'));
 
 // 4c. _headers (static assets only; the Functions set their own headers)
 fs.copyFileSync(path.join(CF, '_headers'), path.join(OUT, '_headers'));

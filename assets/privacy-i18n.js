@@ -7,7 +7,7 @@ var P = {};
 
 P.nl = '<p class="pv-date">Laatst bijgewerkt: 30 november 2026</p>' +
 '<p>In dit privacybeleid lees je hoe Welyflor persoonsgegevens verzamelt, gebruikt en beschermt wanneer je onze website bezoekt, contact met ons opneemt, een van onze webshops gebruikt of zaken met ons doet.</p>' +
-'<h2>1. Wie wij zijn</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Nederland, is verantwoordelijk voor de verwerking van je persoonsgegevens. Welyflor is een familiebedrijf dat rozen kweekt in Ecuador en zijn klanten bedient vanuit Miami, Amsterdam en Kraków. Vragen over privacy: ' + M + ' of ' + TEL + '.</p>' +
+'<h2>1. Wie wij zijn</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Nederland, is verantwoordelijk voor de verwerking van je persoonsgegevens. Welyflor is een familiebedrijf dat rozen kweekt in Ecuador en zijn klanten bedient vanuit Miami en Amsterdam. Vragen over privacy: ' + M + ' of ' + TEL + '.</p>' +
 '<h2>2. Welke gegevens wij verzamelen</h2><ul>' +
 '<li><b>Contact- en bedrijfsgegevens</b> die je ons geeft, bijvoorbeeld via een formulier: naam, bedrijf, e-mailadres, telefoonnummer, markt en je bericht.</li>' +
 '<li><b>Account- en bestelgegevens</b> uit onze webshops: inloggegevens, aflever- en factuuradressen, btw-nummer en bestellingen.</li>' +
@@ -30,7 +30,7 @@ P.nl = '<p class="pv-date">Laatst bijgewerkt: 30 november 2026</p>' +
 
 P.pl = '<p class="pv-date">Ostatnia aktualizacja: 30 listopada 2026</p>' +
 '<p>Niniejsza polityka prywatności wyjaśnia, w jaki sposób Welyflor zbiera, wykorzystuje i chroni dane osobowe, gdy odwiedzają Państwo naszą stronę, kontaktują się z nami, korzystają z jednego z naszych sklepów internetowych lub prowadzą z nami współpracę.</p>' +
-'<h2>1. Kim jesteśmy</h2><p>Administratorem Państwa danych osobowych jest Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Holandia. Welyflor to firma rodzinna, która uprawia róże w Ekwadorze i obsługuje swoich klientów z Miami, Amsterdamu i Krakowa. Pytania dotyczące prywatności: ' + M + ' lub ' + TEL + '.</p>' +
+'<h2>1. Kim jesteśmy</h2><p>Administratorem Państwa danych osobowych jest Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Holandia. Welyflor to firma rodzinna, która uprawia róże w Ekwadorze i obsługuje swoich klientów z Miami i Amsterdamu. Pytania dotyczące prywatności: ' + M + ' lub ' + TEL + '.</p>' +
 '<h2>2. Jakie dane zbieramy</h2><ul>' +
 '<li><b>Dane kontaktowe i firmowe</b> przekazane nam np. przez formularz: imię i nazwisko, firma, adres e-mail, numer telefonu, rynek i treść wiadomości.</li>' +
 '<li><b>Dane konta i zamówień</b> z naszych sklepów internetowych: dane logowania, adresy dostawy i faktury, numer NIP oraz zamówienia.</li>' +
@@ -53,7 +53,7 @@ P.pl = '<p class="pv-date">Ostatnia aktualizacja: 30 listopada 2026</p>' +
 
 P.de = '<p class="pv-date">Zuletzt aktualisiert: 30. November 2026</p>' +
 '<p>Diese Datenschutzerklärung erläutert, wie Welyflor personenbezogene Daten erhebt, nutzt und schützt, wenn Sie unsere Website besuchen, uns kontaktieren, einen unserer Webshops nutzen oder mit uns Geschäfte machen.</p>' +
-'<h2>1. Wer wir sind</h2><p>Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist die Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Niederlande. Welyflor ist ein Familienunternehmen, das in Ecuador Rosen anbaut und seine Kunden von Miami, Amsterdam und Kraków aus beliefert. Fragen zum Datenschutz: ' + M + ' oder ' + TEL + '.</p>' +
+'<h2>1. Wer wir sind</h2><p>Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist die Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Niederlande. Welyflor ist ein Familienunternehmen, das in Ecuador Rosen anbaut und seine Kunden von Miami und Amsterdam aus beliefert. Fragen zum Datenschutz: ' + M + ' oder ' + TEL + '.</p>' +
 '<h2>2. Welche Daten wir erheben</h2><ul>' +
 '<li><b>Kontakt- und Firmendaten</b>, die Sie uns z. B. über ein Formular mitteilen: Name, Firma, E-Mail-Adresse, Telefonnummer, Markt und Ihre Nachricht.</li>' +
 '<li><b>Konto- und Bestelldaten</b> aus unseren Webshops: Zugangsdaten, Liefer- und Rechnungsadressen, USt-IdNr. und Bestellungen.</li>' +
@@ -76,7 +76,7 @@ P.de = '<p class="pv-date">Zuletzt aktualisiert: 30. November 2026</p>' +
 
 P.fr = '<p class="pv-date">Dernière mise à jour : 30 novembre 2026</p>' +
 '<p>La présente politique de confidentialité explique comment Welyflor collecte, utilise et protège les données personnelles lorsque vous visitez notre site, nous contactez, utilisez l’une de nos boutiques en ligne ou travaillez avec nous.</p>' +
-'<h2>1. Qui sommes-nous</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Pays-Bas, est responsable du traitement de vos données personnelles. Welyflor est une entreprise familiale qui cultive des roses en Équateur et sert ses clients depuis Miami, Amsterdam et Kraków. Questions sur la confidentialité : ' + M + ' ou ' + TEL + '.</p>' +
+'<h2>1. Qui sommes-nous</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Pays-Bas, est responsable du traitement de vos données personnelles. Welyflor est une entreprise familiale qui cultive des roses en Équateur et sert ses clients depuis Miami et Amsterdam. Questions sur la confidentialité : ' + M + ' ou ' + TEL + '.</p>' +
 '<h2>2. Les données que nous collectons</h2><ul>' +
 '<li><b>Coordonnées et informations professionnelles</b> que vous nous transmettez, par exemple via un formulaire : nom, entreprise, adresse e-mail, téléphone, marché et votre message.</li>' +
 '<li><b>Données de compte et de commande</b> de nos boutiques en ligne : identifiants, adresses de livraison et de facturation, numéro de TVA et commandes.</li>' +
@@ -99,7 +99,7 @@ P.fr = '<p class="pv-date">Dernière mise à jour : 30 novembre 2026</p>' +
 
 P.es = '<p class="pv-date">Última actualización: 30 de noviembre de 2026</p>' +
 '<p>Esta política de privacidad explica cómo Welyflor recopila, utiliza y protege los datos personales cuando usted visita nuestro sitio web, se pone en contacto con nosotros, usa una de nuestras tiendas en línea o hace negocios con nosotros.</p>' +
-'<h2>1. Quiénes somos</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Países Bajos, es responsable del tratamiento de sus datos personales. Welyflor es una empresa familiar que cultiva rosas en Ecuador y atiende a sus clientes desde Miami, Ámsterdam y Kraków. Consultas sobre privacidad: ' + M + ' o ' + TEL + '.</p>' +
+'<h2>1. Quiénes somos</h2><p>Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Países Bajos, es responsable del tratamiento de sus datos personales. Welyflor es una empresa familiar que cultiva rosas en Ecuador y atiende a sus clientes desde Miami y Ámsterdam. Consultas sobre privacidad: ' + M + ' o ' + TEL + '.</p>' +
 '<h2>2. Qué datos recopilamos</h2><ul>' +
 '<li><b>Datos de contacto y de la empresa</b> que usted nos proporciona, por ejemplo mediante un formulario: nombre, empresa, correo electrónico, teléfono, mercado y su mensaje.</li>' +
 '<li><b>Datos de cuenta y pedidos</b> de nuestras tiendas en línea: datos de acceso, direcciones de entrega y facturación, número de identificación fiscal y pedidos.</li>' +
@@ -122,7 +122,7 @@ P.es = '<p class="pv-date">Última actualización: 30 de noviembre de 2026</p>' 
 
 P.it = '<p class="pv-date">Ultimo aggiornamento: 30 novembre 2026</p>' +
 '<p>La presente informativa spiega come Welyflor raccoglie, utilizza e protegge i dati personali quando visitate il nostro sito, ci contattate, utilizzate uno dei nostri negozi online o lavorate con noi.</p>' +
-'<h2>1. Chi siamo</h2><p>Titolare del trattamento dei vostri dati personali è Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Paesi Bassi. Welyflor è un’azienda di famiglia che coltiva rose in Ecuador e serve i propri clienti da Miami, Amsterdam e Kraków. Domande sulla privacy: ' + M + ' o ' + TEL + '.</p>' +
+'<h2>1. Chi siamo</h2><p>Titolare del trattamento dei vostri dati personali è Welyflor B.V., Meerlandenweg 33, 1187 ZR Amstelveen, Paesi Bassi. Welyflor è un’azienda di famiglia che coltiva rose in Ecuador e serve i propri clienti da Miami e Amsterdam. Domande sulla privacy: ' + M + ' o ' + TEL + '.</p>' +
 '<h2>2. Quali dati raccogliamo</h2><ul>' +
 '<li><b>Dati di contatto e aziendali</b> che ci fornite, ad esempio tramite un modulo: nome, azienda, indirizzo e-mail, telefono, mercato e il vostro messaggio.</li>' +
 '<li><b>Dati di account e ordini</b> dai nostri negozi online: credenziali di accesso, indirizzi di consegna e fatturazione, partita IVA e ordini.</li>' +

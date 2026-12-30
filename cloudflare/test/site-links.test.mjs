@@ -149,6 +149,7 @@ test('page links in a language folder stay in that language', () => {
         const value = el.attrs.get(attr);
         const url = value && own(value, p.base);
         const target = url && fileFor(url.pathname);
+        if (/krakow\.html$/.test(p.file) && target === `pl/${p.file.slice(3)}`) continue; // the notice links to the Polish page
         if (target?.endsWith('.html') && langOf(target) !== langOf(p.file)) {
           problems.push(`${p.file}: <${el.name} ${attr}="${value}"> leaves the language`);
         }

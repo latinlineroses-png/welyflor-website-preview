@@ -5,8 +5,10 @@
 
 # pages
 /about-us/               /#farm
-/contact/                /#contact
-/become-a-distributor/   /buy-wholesale-roses|/#contact
+# /contact/ : Pages itself sends it to the contact page (/contact)
+/en/                     /
+/ru/                     /
+/become-a-distributor/   /roses-for-wholesalers|/buy-wholesale-roses
 /download-our-app/       /#shop
 /webshop/                /#shop
 /shop/                   /catalog

@@ -476,8 +476,10 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .cat-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 40px 24px; padding: 44px 0 90px; }
 .cat-grid .var { background: none; box-shadow: none; border-radius: 0; align-items: center; text-align: center; transition: transform .25s ease; }
 .cat-grid .var:hover { transform: translateY(-3px); box-shadow: none; }
-.cat-grid .var img { width: 128px; height: 128px; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(31,26,36,.10); opacity: 0; transition: opacity .45s ease, box-shadow .25s ease; }
-.cat-grid .var img.ok { opacity: 1; }
+.cat-grid .var img { width: 128px; height: 128px; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(31,26,36,.10); transition: opacity .45s ease, box-shadow .25s ease; }
+/* fade-in only in the catalog, where assets/catalog-page.js adds .ok; without that script the photos stayed invisible */
+#grid .var img { opacity: 0; }
+#grid .var img.ok { opacity: 1; }
 .cat-grid .var:hover img { box-shadow: 0 10px 26px rgba(31,26,36,.18); }
 .cat-grid .var div { padding: 14px 4px 0; width: 100%; }
 .cat-grid .var b { font: 600 15px/1.3 var(--sans, system-ui, sans-serif); }
@@ -490,7 +492,7 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .cat-bar__in { padding: 12px 0; }
 .swatches { gap: 8px; }
 @media (max-width: 600px) { .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 12px; } .cat-grid .var img { width: 112px; height: 112px; } .cat-grid .var div { padding: 10px 2px 0; } }
-@media (prefers-reduced-motion: reduce) { .cat-grid .var img { opacity: 1; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cat-grid .var img, #grid .var img { opacity: 1; transition: none; } }
 
 /* Header fit on laptops (owner 2026-12-15): keep Miami / Amsterdam / Bunch × Box / Sourcing / Catalog / Contact in the
    top bar instead of folding everything into the burger. Sustainability (and Our farm on narrower laptops) stay in
@@ -526,3 +528,15 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
   .nav:not(.is-open) > a { font-size: 13px; padding: 6px 7px; }
   .nav:not(.is-open) .dot { display: none; }
 }
+
+/* Buyer pages (2026-12-30): breadcrumbs, length tables, link lists */
+.crumbs { font-size: 13px; margin-bottom: 16px; color: var(--muted); }
+.crumbs a { color: inherit; }
+.seo-table { overflow-x: auto; margin: 0 0 24px; }
+.seo-table table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.seo-table th, .seo-table td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.seo-table thead th { font-size: 13px; white-space: nowrap; }
+.seo-table tbody th { font-weight: 700; }
+.seo-links { list-style: none; padding: 0; margin: 18px 0 28px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.seo-page .prose { padding: 0; }
+@media (max-width: 600px) { .seo-table table { font-size: 13.5px; } .seo-table th, .seo-table td { padding-right: 8px; } .seo-table thead th { font-size: 12px; white-space: normal; } }

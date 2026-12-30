@@ -5,7 +5,9 @@
 // (stem lengths from the approved daily dispos), tools/.i18n-dict.json (written by prerender.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { B, GROUPS, GUIDE, STEMS, groupFile } from './seo-content.mjs';
 
 const D = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = (process.env.WF_SITE || 'https://www.welyflor.com/').replace(/\/?$/, '/');
@@ -29,9 +31,9 @@ const POPULAR = ['Pink Floyd', 'Mondial', 'Explorer', 'Freedom', 'Country Blues'
 const TX = {
   en: {
     vTitle: '{name} rose – wholesale from Ecuador | Welyflor',
-    vDesc: '{name}, a {colour} rose from our own 60+ ha farm in Cayambe, Ecuador.{lens} Wholesale via our stock in Miami, Amsterdam and Kraków.',
+    vDesc: '{name}, {a} {colour} rose from our own 60+ ha farm in Cayambe, Ecuador.{lens} Wholesale via our stock in Miami, Amsterdam and Kraków.',
     vEyebrow: '{Colour} rose', vLens: ' Stem lengths {l} cm.',
-    vP1: '{name} is a {colour} rose that we grow ourselves on our farm at 2,850 m at the foot of the Cayambe volcano in Ecuador. Strong sunshine on the equator and cool nights give big heads, strong stems and an intense colour, all year round.',
+    vP1: '{name} is {a} {colour} rose that we grow ourselves on our farm at 2,850 m at the foot of the Cayambe volcano in Ecuador. Strong sunshine on the equator and cool nights give big heads, strong stems and an intense colour, all year round.',
     vP2: 'Welyflor is a family-owned company that has grown roses since 1995. {name} is cut, graded and packed on our own farm, kept in the cold chain and flown out every day.',
     vP3: 'Buy {name} wholesale from our stock in Miami for North America, in Amsterdam for Europe or in Kraków for Poland, or buy FOB Quito through Welyflor Trade. Live availability, lengths and prices are in the webshop for your market.',
     fColour: 'Colour', fLens: 'Stem lengths', fOrigin: 'Origin', fOriginV: 'Cayambe, Ecuador (2,850 m)', fGrower: 'Grower', fGrowerV: 'Welyflor, family owned since 1995',
@@ -290,25 +292,55 @@ function page(lang, s, meta, body) {
   return `${seoHead(s.head, meta)}<body data-page="seo">\n\n${s.hdr}\n\n${body}\n\n${s.ftr}\n\n${s.mbar}\n<script src="${lang === 'en' ? '' : '../'}assets/main.js"></script>\n</body>\n</html>\n`;
 }
 const crumbs = (lang, items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, file], i) => ({ '@type': 'ListItem', position: i + 1, name, item: urlOf(lang, file) })) });
+const crumbNav = (lang, items) => `<nav class="crumbs" aria-label="${esc(B[lang].trail)}">${items.map(([name, file], i) => (i === items.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${file || 'index.html'}">${esc(name)}</a>`)).join(' <span aria-hidden="true">›</span> ')}</nav>`;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const groupOf = (v) => GROUPS.find((g) => g.colors.includes(v.color));
+const inGroup = (g) => CAT.filter((v) => g.colors.includes(v.color));
+const maxLen = (v) => Math.max(0, ...(LEN[v.name] || []));
+const top = (list) => list.filter((v) => maxLen(v) === Math.max(...list.map(maxLen)));
+const N80 = CAT.filter((v) => (LEN[v.name] || []).includes(80)).length;
+const link = (v) => `<a href="rose-${slug(v.name)}.html">${esc(v.name)}</a>`;
+const range = (v) => { const L = LEN[v.name]; return L ? (L.length > 1 ? `${L[0]}–${L[L.length - 1]} cm` : `${L[0]} cm`) : ''; };
+const phraseVars = (b, g) => ({ phrase: b.phrase[g.key], Phrase: cap(b.phrase[g.key]), n: inGroup(g).length });
+const STEPS = [...new Set(Object.values(LEN).flat())].sort((x, y) => x - y);
+const lenTable = (lang, list) => { const b = B[lang]; return `<div class="seo-table"><table><thead><tr><th scope="col">${b.variety}</th><th scope="col">${b.colour}</th>${STEPS.map((s) => `<th scope="col">${s} cm</th>`).join('')}</tr></thead><tbody>${list.map((v) => `<tr><th scope="row">${link(v)}</th><td>${esc(colName(lang, v.color))}</td>${STEPS.map((s) => `<td>${(LEN[v.name] || []).includes(s) ? '✓' : '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+const colourLinks = (lang, skip) => `<ul class="seo-links">${GROUPS.filter((g) => g !== skip).map((g) => `<li><a href="${groupFile(g)}">${esc(cap(B[lang].phrase[g.key]))}</a></li>`).join('')}</ul>`;
+const guideLinks = (lang) => `<ul class="seo-links"><li><a href="${GUIDE}">${B[lang].bLink}</a></li><li><a href="${STEMS}">${B[lang].sLink}</a></li></ul>`;
+const catName = (lang) => (DICT[lang] && DICT[lang]['nav.catalog']) || 'Catalog';
+// the two warehouses with a street address on the site; same @id as in the homepage data (tools/prerender.mjs)
+const PLACE = {
+  miami: { name: 'Welyflor Miami', phone: '+1 386 359 4166', tel: '+1-386-359-4166', line: '1800 NW 89th Place, Doral, FL 33172 (US)', address: { streetAddress: '1800 NW 89th Place', addressLocality: 'Doral', addressRegion: 'FL', postalCode: '33172', addressCountry: 'US' }, routes: ['mia', 'fob'] },
+  amsterdam: { name: 'Welyflor Amsterdam', phone: '+31 (0)20 765 00 05', tel: '+31-20-765-0005', line: 'Meerlandenweg 33, 1187 ZR Amstelveen (NL)', address: { streetAddress: 'Meerlandenweg 33', addressLocality: 'Amstelveen', postalCode: '1187 ZR', addressCountry: 'NL' }, routes: ['ams', 'iph', 'fob'] },
+};
+const routeTable = (b, keys) => `<div class="seo-table"><table><thead><tr>${b.rCols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${keys.map((k) => `<tr><th scope="row">${b.r[k][0]}</th><td>${b.r[k][1]}</td><td>${b.r[k][2]}</td></tr>`).join('')}</tbody></table></div>`;
 const cta = (t, root) => `<div class="seo-cta"><a class="btn btn--mia" href="${SHOP.mia}" target="_blank" rel="noopener">${t.mia} ↗</a><a class="btn btn--rose" href="${SHOP.ams}" target="_blank" rel="noopener">${t.ams} ↗</a><a class="btn" href="index.html#contact">${t.src} →</a></div>`;
-const card = (v, root, lang) => `<a class="var" href="rose-${slug(v.name)}.html"><img loading="lazy" src="${root}${v.img}" alt="${esc(v.name)}" width="440" height="440"><div><b>${esc(v.name)}</b><small>${esc(colName(lang, v.color))}</small></div></a>`;
+const card = (v, root, lang) => `<a class="var" href="rose-${slug(v.name)}.html"><img loading="lazy" src="${root}${v.img}" alt="${esc(v.name)}" width="440" height="440"><div><b>${esc(v.name)}</b><small>${esc(colName(lang, v.color))}${range(v) ? ' · ' + range(v) : ''}</small></div></a>`;
 
 // ---------------------------------------------------------------- build --------------------------------------------
 const files = [];
 for (const lang of LANGS) {
-  const t = TX[lang], s = shell(lang), root = lang === 'en' ? '' : '../', dir = path.join(D, lang === 'en' ? '' : lang);
+  const t = TX[lang], b = B[lang], s = shell(lang), root = lang === 'en' ? '' : '../', dir = path.join(D, lang === 'en' ? '' : lang);
   for (const v of CAT) {
     const file = `rose-${slug(v.name)}.html`, L = LEN[v.name];
-    const vars = { name: esc(v.name), colour: colLow(lang, v.color), Colour: colName(lang, v.color), l: L ? L.join(', ') : '' };
+    const vars = { name: esc(v.name), colour: colLow(lang, v.color), Colour: colName(lang, v.color), a: /^[aeiou]/i.test(v.color) ? 'an' : 'a', l: L ? L.join(', ') : '' };
     // meta description: lengths as a range (all lists are in 10 cm steps, so 40–90 = 40, 50 … 90) to stay under ~160 characters
     vars.lens = L ? fill(t.vLens, { ...vars, l: L.length > 1 ? `${L[0]}–${L[L.length - 1]}` : L[0] }) : '';
     const title0 = fill(t.vTitle, { ...vars, name: v.name }), title = [...title0].length > 60 ? title0.replace(/ \| Welyflor$/, '') : title0, // long names: brand suffix dropped to stay ≤ 60
        desc = fill(t.vDesc, { ...vars, name: v.name });
     const rel = CAT.filter((x) => x.color === v.color && x.name !== v.name).slice(0, 8);
-    const body = `<section class="page-hero"><div class="wrap"><p class="eyebrow">${esc(fill(t.vEyebrow, vars))}</p><h1>${esc(v.name)}</h1></div></section>
+    const g = groupOf(v), h1 = fill(b.rose, { name: v.name }), trail = [['Welyflor', ''], [catName(lang), 'catalog.html'], ...(g ? [[cap(b.phrase[g.key]), groupFile(g)]] : []), [v.name, file]];
+    // what is different about this variety, from the length table: its place among its colour, and longer alternatives
+    const notes = [];
+    if (L) {
+      const longer = g ? inGroup(g).filter((x) => maxLen(x) > maxLen(v)).sort((x, y) => (y.color === v.color) - (x.color === v.color) || maxLen(y) - maxLen(x)).slice(0, 4) : [];
+      if (L.includes(80)) notes.push(fill(b.v80, { name: esc(v.name), n: N80 }));
+      else if (g && !longer.length) notes.push(fill(b.vTop, { ...phraseVars(b, g), name: esc(v.name), max: maxLen(v) }));
+      if (longer.length) notes.push(fill(b.vLonger, { list: longer.map((x) => `${link(x)} (${maxLen(x)} cm)`).join(', ') }));
+    }
+    const body = `<section class="page-hero"><div class="wrap">${crumbNav(lang, trail)}<p class="eyebrow">${esc(fill(t.vEyebrow, vars))}</p><h1>${esc(h1)}</h1></div></section>
 <main class="wrap seo-page">
   <div class="seo-var">
-    <img src="${root}${v.img}" alt="${esc(v.name)} – ${esc(colName(lang, v.color))}" width="440" height="440">
+    <img src="${root}${v.img}" alt="${esc(h1)} – ${esc(colName(lang, v.color))}" width="440" height="440" fetchpriority="high">
     <div>
       <p class="lead">${fill(t.vP1, vars)}</p>
       <p>${fill(t.vP2, vars)}</p>
@@ -320,29 +352,74 @@ for (const lang of LANGS) {
         <dt>${t.fGrower}</dt><dd>${t.fGrowerV}</dd>
         <dt>${t.fStock}</dt><dd>${t.fStockV}</dd>
       </dl>
+      ${notes.length ? `<p>${notes.join(' ')}</p>` : ''}
       ${cta(t, root)}
     </div>
   </div>
   ${rel.length ? `<h2 class="seo-h2">${fill(t.related, vars)}</h2><div class="cat-grid">${rel.map((x) => card(x, root, lang)).join('')}</div>` : ''}
+  <ul class="seo-links">${g ? `<li><a href="${groupFile(g)}">${esc(fill(b.more, phraseVars(b, g)))}</a></li>` : ''}<li><a href="${STEMS}">${b.sLink}</a></li><li><a href="${GUIDE}">${b.bLink}</a></li></ul>
 </main>`;
-    const ld = { image: SITE + v.img, json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, [['Welyflor', ''], [v.name, file]])] } };
+    const ld = { image: SITE + v.img, json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, trail)] } };
     fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title, desc, ld }, body));
     files.push([lang, file, '0.6']);
   }
   for (const [key, m] of Object.entries(t.markets)) {
-    const file = `wholesale-roses-${key}.html`;
+    const file = `wholesale-roses-${key}.html`, place = PLACE[key]; // Kraków: unchanged, no street address on the site
     const pop = POPULAR.map((n) => CAT.find((c) => c.name === n)).filter(Boolean);
     const body = `<section class="page-hero"><div class="wrap"><p class="eyebrow">${m.eyebrow}</p><h1>${m.h1}</h1></div></section>
 <main class="wrap seo-page">
   <div class="prose">${m.p.map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${p}</p>`).join('\n')}</div>
   ${cta(t, root)}
+  ${place ? `<h2 class="seo-h2">${b.order}</h2>${routeTable(b, place.routes)}
+  <p><a href="${GUIDE}">${b.bLink}</a></p>
+  <dl class="seo-facts"><dt>${b.address}</dt><dd>${place.line}</dd><dt>${b.phone}</dt><dd><a href="tel:${place.tel.replace(/-/g, '')}">${place.phone}</a></dd></dl>
+  <h2 class="seo-h2">${b.byColour}</h2>${colourLinks(lang)}` : ''}
   <h2 class="seo-h2">${t.popular}</h2>
   <div class="cat-grid">${pop.map((x) => card(x, root, lang)).join('')}</div>
 </main>`;
-    const ld = { image: SITE + 'assets/img/og-quito.jpg', json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, [['Welyflor', ''], [m.h1.replace(/<[^>]+>/g, ''), file]])] } };
+    const ld = { image: SITE + 'assets/img/og-quito.jpg', json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, [['Welyflor', ''], [m.h1.replace(/<[^>]+>/g, ''), file]]),
+      ...(place ? [{ '@type': 'LocalBusiness', '@id': `${SITE}#${key}`, name: place.name, parentOrganization: { '@type': 'Organization', '@id': SITE + '#org', name: 'Welyflor', url: SITE }, url: urlOf('en', file), image: SITE + 'assets/img/roses-orange.jpg', telephone: place.tel, address: { '@type': 'PostalAddress', ...place.address } }] : [])] } };
     fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title: m.title, desc: m.desc, ld }, body));
     files.push([lang, file, '0.8']);
   }
+  // buyer pages (tools/seo-content.mjs): one per colour group, the stem length table and the buying guide
+  const og = SITE + 'assets/img/og-quito.jpg';
+  const write = (file, h1, title0, desc, image, main, trail) => {
+    const title = [...title0].length > 60 ? title0.replace(/ \| Welyflor$/, '') : title0;
+    const items = [['Welyflor', ''], ...trail, [h1, file]];
+    const body = `<section class="page-hero"><div class="wrap">${crumbNav(lang, items)}<h1>${esc(h1)}</h1></div></section>\n<main class="wrap seo-page">\n${main}\n</main>`;
+    fs.writeFileSync(path.join(dir, file), page(lang, s, { lang, file, title, desc, ld: { image, json: { '@context': 'https://schema.org', '@graph': [crumbs(lang, items)] } } }, body));
+    files.push([lang, file, '0.8']);
+  };
+  for (const g of GROUPS) {
+    const list = inGroup(g), pv = phraseVars(b, g), best = top(list);
+    write(groupFile(g), fill(b.gH1, pv), fill(b.gTitle, pv), fill(b.gDesc, pv), SITE + (list.find((v) => POPULAR.includes(v.name)) || list[0]).img,
+      `  <div class="prose"><p class="lead">${fill(b.gLead, pv)}</p><p>${fill(b.gLong, { max: maxLen(best[0]), list: best.map(link).join(', ') })}</p></div>
+  ${lenTable(lang, list)}
+  <p>${b.live}</p>
+  ${cta(t, root)}
+  <div class="cat-grid">${list.map((x) => card(x, root, lang)).join('')}</div>
+  ${guideLinks(lang)}
+  <h2 class="seo-h2">${b.others}</h2>${colourLinks(lang, g)}`, [[catName(lang), 'catalog.html']]);
+  }
+  const all = { total: CAT.length, n: N80 };
+  const rest = CAT.filter((v) => !groupOf(v));
+  write(STEMS, b.sH1, b.sTitle, fill(b.sDesc, all), og,
+    `  <div class="prose"><p class="lead">${fill(b.sLead, all)}</p><p>${b.live}</p></div>
+  ${GROUPS.map((g) => `<h2 class="seo-h2"><a href="${groupFile(g)}">${esc(cap(b.phrase[g.key]))}</a></h2>${lenTable(lang, inGroup(g))}`).join('\n  ')}
+  <h2 class="seo-h2">${b.others}</h2>${lenTable(lang, rest)}
+  ${cta(t, root)}
+  <ul class="seo-links"><li><a href="${GUIDE}">${b.bLink}</a></li></ul>`, [[catName(lang), 'catalog.html']]);
+  write(GUIDE, b.bH1, b.bTitle, b.bDesc, og,
+    `  <div class="prose"><p class="lead">${b.bLead}</p></div>
+  <h2 class="seo-h2">${b.rH}</h2>${routeTable(b, ['mia', 'ams', 'iph', 'fob'])}
+  <ul class="seo-links"><li><a href="wholesale-roses-miami.html">${t.markets.miami.h1.replace(/<[^>]+>/g, '')}</a></li><li><a href="wholesale-roses-amsterdam.html">${t.markets.amsterdam.h1.replace(/<[^>]+>/g, '')}</a></li><li><a href="${STEMS}">${b.sLink}</a></li></ul>
+  <div class="prose">${b.s.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n')}</div>
+  <div class="seo-cta"><a class="btn btn--rose" href="index.html#contact">${b.contact} →</a></div>
+  <h2 class="seo-h2">${b.byColour}</h2>${colourLinks(lang)}`, []);
+  // catalog: plain links to the colour pages, the table and the guide (build-pages.py/prerender.mjs rewrite this file first)
+  const cf = path.join(dir, 'catalog.html');
+  fs.writeFileSync(cf, fs.readFileSync(cf, 'utf8').replace('  <div class="cat-cta">', () => `  <h2>${b.byColour}</h2>${colourLinks(lang)}\n  ${guideLinks(lang)}\n  <div class="cat-cta">`));
 }
 
 // sitemap: add these URLs (prerender.mjs wrote the core pages)
@@ -355,4 +432,19 @@ for (const [lang, file, prio] of files) {
 }
 add.push('<!--/seo-pages-->');
 fs.writeFileSync(sm, xml.replace('</urlset>', add.join('\n') + '\n</urlset>'));
-console.log(`built ${files.length} search landing pages (${CAT.length} varieties + 3 markets, ${LANGS.length} languages); linked from menu/footer/catalog, listed in sitemap.xml`);
+console.log(`built ${files.length} search landing pages (${CAT.length} varieties + 3 markets + ${GROUPS.length} colours + stem lengths + buying guide, ${LANGS.length} languages); linked from menu/footer/catalog, listed in sitemap.xml`);
+
+// tools/lastmod.json: per page, a hash of its own text and the day that text last changed. A new header, footer or build
+// alone does not count, so <lastmod> in the live sitemap (cloudflare/build.mjs) stays believable for search engines.
+const LM = path.join(D, 'tools', 'lastmod.json');
+const old = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, 'utf8')) : {}, lm = {};
+for (const lang of LANGS) {
+  const dir = path.join(D, lang === 'en' ? '' : lang);
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.html')).sort()) {
+    const h = fs.readFileSync(path.join(dir, f), 'utf8');
+    const own = (h.match(/<title>[\s\S]*?<\/title>/) || [''])[0] + (h.match(/<meta name="description"[^>]*>/) || [''])[0] + h.slice(h.indexOf('</header>'), h.indexOf('<footer')).replace(/\s+/g, ' ');
+    const hash = crypto.createHash('sha256').update(own).digest('hex').slice(0, 12), key = (lang === 'en' ? '' : lang + '/') + f;
+    lm[key] = old[key] && old[key][0] === hash ? old[key] : [hash, process.env.WF_DATE || today];
+  }
+}
+fs.writeFileSync(LM, '{\n' + Object.entries(lm).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n}\n');

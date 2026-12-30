@@ -6,7 +6,7 @@
 # pages
 /about-us/               /#farm
 /contact/                /#contact
-/become-a-distributor/   /#contact
+/become-a-distributor/   /buy-wholesale-roses|/#contact
 /download-our-app/       /#shop
 /webshop/                /#shop
 /shop/                   /catalog
@@ -35,7 +35,19 @@
 /tag/*                   /
 /cthgallery_cat/*        /
 
-# colour categories -> catalog
+# colour categories -> colour page (else the catalog)
+/product-category/red/        /wholesale-red-roses|/catalog
+/product-category/white/      /wholesale-white-roses|/catalog
+/product-category/cream/      /wholesale-white-roses|/catalog
+/product-category/pink/       /wholesale-pink-roses|/catalog
+/product-category/light-pink/ /wholesale-pink-roses|/catalog
+/product-category/hot-pink/   /wholesale-pink-roses|/catalog
+/product-category/yellow/     /wholesale-yellow-roses|/catalog
+/product-category/orange/     /wholesale-orange-roses|/catalog
+/product-category/peach/      /wholesale-orange-roses|/catalog
+/product-category/coral/      /wholesale-orange-roses|/catalog
+/product-category/lavander/   /wholesale-lavender-roses|/catalog
+/product-category/bicolor/    /wholesale-bicolor-roses|/catalog
 /product-category/*      /catalog
 
 # varieties: /product/<slug>/ -> /rose-<slug> (else the catalog)

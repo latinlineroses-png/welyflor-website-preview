@@ -37,8 +37,8 @@ function jsonLd() {
   return { '@context': 'https://schema.org', '@graph': [
     org,
     { '@type': 'WebSite', '@id': SITE + '#site', name: 'Welyflor', url: SITE, publisher: { '@id': SITE + '#org' }, inLanguage: LANGS },
-    place('miami', 'Welyflor Miami', { streetAddress: '1800 NW 89th Place', addressLocality: 'Doral', addressRegion: 'FL', postalCode: '33172', addressCountry: 'US' }, '+1-386-359-4166'),
-    place('amsterdam', 'Welyflor Amsterdam', { streetAddress: 'Meerlandenweg 33', addressLocality: 'Amstelveen', postalCode: '1187 ZR', addressCountry: 'NL' }, '+31-20-765-0005'),
+    place('miami', 'Welyflor Miami', { streetAddress: '1800 NW 89th Place', addressLocality: 'Doral', addressRegion: 'FL', postalCode: '33172', addressCountry: 'US' }, '+1-386-359-4166', { url: SITE + 'wholesale-roses-miami.html' }),
+    place('amsterdam', 'Welyflor Amsterdam', { streetAddress: 'Meerlandenweg 33', addressLocality: 'Amstelveen', postalCode: '1187 ZR', addressCountry: 'NL' }, '+31-20-765-0005', { url: SITE + 'wholesale-roses-amsterdam.html' }),
     place('krakow', 'Welyflor Kraków', { addressLocality: 'Kraków', addressCountry: 'PL' }, '+48-514-909-019'), // TODO owner: street + postcode
     place('farm', 'Welyflor farm Cayambe', { addressLocality: 'Cayambe', addressRegion: 'Pichincha', addressCountry: 'EC' }, '+593-99-921-4269'),
   ] };

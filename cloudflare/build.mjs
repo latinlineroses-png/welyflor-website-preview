@@ -47,6 +47,8 @@ const htmlFiles = [];
 
 // body text font (Manrope latin), preloaded to avoid the layout shift when it arrives (Lighthouse CLS)
 const BODY_FONT = fs.readdirSync(path.join(CF, 'fonts')).find((f) => /^manrope-normal-latin-[^e]/.test(f));
+// headline fonts: late arrival moved the text on pages that open with a big title (CLS 0.225 on the Miami page)
+const HEAD_FONTS = fs.readdirSync(path.join(CF, 'fonts')).filter((f) => /^instrumentserif-(normal|italic)-latin-[^e]/.test(f)).sort();
 const pretty = (u) => u.replace(/(^|\/)index\.html(?=$|[#?])/, '$1').replace(/\.html(?=$|[#?])/, '');
 // Where the website's app buttons point. WF_APPS=staging (test site new.welyflor.com) -> staging hosts; default = production.
 const APPS = process.env.WF_APPS === 'staging'
@@ -81,6 +83,11 @@ for (const f of htmlFiles) {
   const up = '../'.repeat(path.relative(OUT, f).split(path.sep).length - 1);
   h = h.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"( crossorigin(="")?)?>\r?\n?/g, '')
        .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/g, `<link rel="preload" href="${up}assets/fonts/${BODY_FONT}" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${up}assets/fonts/fonts.css">`);
+  if (h.includes('class="page-hero"')) {
+    const h1 = (h.match(/<h1[\s\S]*?<\/h1>/) || [''])[0];
+    const need = HEAD_FONTS.filter((n) => n.includes('-normal-') || h1.includes('<em>'));
+    h = h.replace(`<link rel="stylesheet" href="${up}assets/fonts/fonts.css">`, (m) => need.map((n) => `<link rel="preload" href="${up}assets/fonts/${n}" as="font" type="font/woff2" crossorigin>\n`).join('') + m);
+  }
   // absolute own URLs (canonical, hreflang, og:url, JSON-LD, language links)
   h = h.replace(/https:\/\/www\.welyflor\.com\/([A-Za-z0-9_\-\/]*?(?:index)?\.html)(?=[#?"'\s<\\])/g, (m, p) => ORIGIN + '/' + pretty(p));
   // relative links/attributes to own pages: href="catalog.html", href="../index.html#x", data-path="catalog.html"
@@ -106,6 +113,9 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
 let lastmod;
 try { lastmod = execSync('git log -1 --format=%cs', { cwd: ROOT }).toString().trim(); } catch { lastmod = ''; }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) lastmod = new Date().toISOString().slice(0, 10);
+// day each page's own text last changed (written by tools/seo-pages.mjs); the last commit is the fallback
+let pageDay = {};
+try { pageDay = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'lastmod.json'), 'utf8')); } catch { /* fallback */ }
 const entries = [];
 for (const f of htmlFiles) {
   const rel = path.relative(OUT, f).split(path.sep).join('/');
@@ -117,14 +127,17 @@ for (const f of htmlFiles) {
   const self = ORIGIN + '/' + pretty(rel);
   if (canon !== self) continue; // a page that names another URL as canonical is not listed
   const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
-  entries.push({ loc: canon, alts, home: /\/(index\.html)?$/.test(rel) || rel === 'index.html' });
+  // variety pages: their photo, for Google Images
+  const photo = (h.match(/<div class="seo-var">\s*<img src="(?:\.\.\/)*(assets\/[^"]+)"/) || [])[1];
+  entries.push({ loc: canon, alts, photo, day: (pageDay[rel] || [])[1] || lastmod, home: /\/(index\.html)?$/.test(rel) || rel === 'index.html' });
 }
 entries.sort((a, b) => (b.home - a.home) || a.loc.localeCompare(b.loc));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  entries.map((e) => `<url><loc>${esc(e.loc)}</loc><lastmod>${lastmod}</lastmod>` +
-    e.alts.map(([l, u]) => `\n  <xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('') + '</url>').join('\n') + '\n</urlset>\n');
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+  entries.map((e) => `<url><loc>${esc(e.loc)}</loc><lastmod>${e.day}</lastmod>` +
+    e.alts.map(([l, u]) => `\n  <xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('') +
+    (e.photo ? `\n  <image:image><image:loc>${ORIGIN}/${esc(e.photo)}</image:loc></image:image>` : '') + '</url>').join('\n') + '\n</urlset>\n');
 log(`sitemap.xml: ${entries.length} URLs`);
 
 // 4c. _headers (static assets only; the Functions set their own headers)

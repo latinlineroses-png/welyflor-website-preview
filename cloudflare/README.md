@@ -29,7 +29,7 @@ Preview variables: `MAIL_DRY_RUN` = `1` (forms are validated but nothing is sent
 
 - HTML without the preview `noindex` meta; own URLs in the form Pages serves (`/catalog`, not `/catalog.html`,
   which Pages 308-redirects); self-hosted fonts (`cloudflare/fonts`, no Google request).
-- `robots.txt`, `sitemap.xml` (from every page's canonical + hreflang), `404.html` (`cloudflare/404.html`).
+- `robots.txt`, `sitemap.xml` (from every page's canonical + hreflang; `lastmod` = the day the page's own text last changed, `tools/lastmod.json`; variety photos), `404.html` (`cloudflare/404.html`).
 - `_headers` (`cloudflare/_headers`): security headers, cache times, `X-Robots-Tag: noindex` on `*.pages.dev`.
 - `_redirects` from `cloudflare/redirects.txt`: old WordPress URLs, 301. A target that no longer exists falls back
   to the next one in the line (e.g. a dropped variety -> `/catalog`). Static rules are written before splats

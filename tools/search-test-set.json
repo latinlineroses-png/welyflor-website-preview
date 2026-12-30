@@ -1,0 +1,33 @@
+{
+"purpose": "Fixed set of search questions, to compare how well www.welyflor.com is found over time. Do not change the texts; add new ones at the end.",
+"method": "Ask each question once per run, exactly as written, in a fresh session without personal history. Per tool note: is www.welyflor.com in the results (place or no), which page, and is the text about Welyflor correct. Never mix tools: a web-search tool, Google itself and an AI assistant give different lists. Google places come from Search Console, not from this list. Next runs: 7, 30, 60 and 90 days after go-live.",
+"queries": [
+{"id": 1, "lang": "en", "market": "US", "intent": "supplier", "q": "wholesale Ecuadorian roses supplier"},
+{"id": 2, "lang": "en", "market": "any", "intent": "fob", "q": "Ecuador rose farm wholesale export roses FOB Quito supplier"},
+{"id": 3, "lang": "en", "market": "any", "intent": "supplier", "q": "best Ecuadorian rose suppliers for flower wholesalers premium Ecuador roses"},
+{"id": 4, "lang": "en", "market": "any", "intent": "fob", "q": "Ecuador rose grower exporter direct to importer full boxes own freight agent"},
+{"id": 5, "lang": "en", "market": "US", "intent": "miami", "q": "wholesale roses Miami Ecuador farm pick up Doral freight"},
+{"id": 6, "lang": "en", "market": "US", "intent": "florist", "q": "farm direct wholesale roses for florists Ecuador"},
+{"id": 7, "lang": "en", "market": "US", "intent": "events", "q": "bulk wholesale roses for wedding florists and event designers Ecuador farm"},
+{"id": 8, "lang": "en", "market": "US", "intent": "variety", "q": "quicksand roses wholesale"},
+{"id": 9, "lang": "en", "market": "EU", "intent": "amsterdam", "q": "wholesale Ecuadorian roses Aalsmeer boxes for flower wholesalers Europe"},
+{"id": 10, "lang": "nl", "market": "NL", "intent": "amsterdam", "q": "groothandel rozen uit Ecuador Aalsmeer"},
+{"id": 11, "lang": "nl", "market": "NL", "intent": "florist", "q": "Ecuador rozen inkopen groothandel bloemist"},
+{"id": 12, "lang": "pl", "market": "PL", "intent": "supplier", "q": "róże z Ekwadoru hurt"},
+{"id": 13, "lang": "pl", "market": "PL", "intent": "krakow", "q": "hurtownia róż ekwadorskich Kraków hurt kwiatów róże"},
+{"id": 14, "lang": "de", "market": "DE", "intent": "supplier", "q": "Rosen aus Ecuador Großhandel"},
+{"id": 15, "lang": "fr", "market": "FR", "intent": "supplier", "q": "grossiste roses Équateur Europe"},
+{"id": 16, "lang": "es", "market": "EC", "intent": "supplier", "q": "finca de rosas Ecuador exportador al por mayor Cayambe"},
+{"id": 17, "lang": "it", "market": "IT", "intent": "supplier", "q": "rose ecuadoriane ingrosso fornitore"},
+{"id": 18, "lang": "en", "market": "any", "intent": "fob", "q": "what does FOB Quito mean when buying roses"},
+{"id": 19, "lang": "en", "market": "any", "intent": "variety", "q": "Ecuadorian rose varieties stem length 80 cm list wholesale"},
+{"id": 20, "lang": "en", "market": "any", "intent": "variety", "q": "wholesale white roses Ecuador Playa Blanca Mondial Tibet"},
+{"id": 21, "lang": "en", "market": "US", "intent": "supplier", "q": "standing order roses wholesaler Ecuador farm Florida stock"},
+{"id": 22, "lang": "en", "market": "any", "intent": "brand", "q": "Welyflor roses"},
+{"id": 23, "lang": "pl", "market": "PL", "intent": "brand", "q": "Welyflor Kraków"},
+{"id": 24, "lang": "en", "market": "any", "intent": "brand", "q": "Welyflor become a distributor"}
+],
+"runs": [
+{"date": "2026-12-30", "tool": "web-search tool of the coding assistant (US index), standard mode, one run", "site": "live site before this change", "found": 0, "of": 24, "note": "Not found for any question, not even the three brand questions. So this index does not hold the site: the 0 says nothing about the place in Google and cannot be used as a rank. Suppliers that did appear often: Mikicava, EQR, FiftyFlowers, FMI Farms, HighlandCrops (Faire), FSQ, Jet Fresh, Mystic Flowers."}
+]
+}

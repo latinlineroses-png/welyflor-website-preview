@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { elements, cssUrls, headersFor } from './site/parse.mjs';
 
@@ -24,6 +24,7 @@ const ALLOWED = new Set([
   'https://eshops.kometsales.com/453081',
   'https://webshop.welyflor.com/Florishop/Account/Login?returnUrl=%2fFlorishop%2f',
   'https://bunch.welyflor.com/',
+  'https://trade.welyflor.com/',
   'https://wa.me/593999214269',
   'https://autoriteitpersoonsgegevens.nl',
   'https://www.instagram.com/welyflor/',
@@ -35,6 +36,9 @@ const ALLOWED = new Set([
   'tel:+48514909019',
   'tel:+593999214269',
 ]);
+// Kraków is on the Polish pages only (owner 2026-12-25): the same addresses in other languages are a short noindex notice
+const KRAKOW = /(^|\/)(wholesale-roses-)?krakow\.html$/;
+const notice = (file) => KRAKOW.test(file) && !file.startsWith('pl/');
 const LINK_ATTRS = ['href', 'xlink:href', 'src', 'poster', 'srcset', 'imagesrcset'];
 // an address anywhere inside another attribute (content, data-*, action, ...)
 const ADDRESS = /[\\/]{2}|\b(https?|ftp|mailto|tel|sms|whatsapp|javascript|data):(?=\S)|^\s*www\.|\b(webshop|bunch|trade)\.welyflor\.|kometsales\./i;
@@ -128,7 +132,7 @@ test('canonical is the page itself; the 7 languages and x-default link to each o
     if (canonical.join() !== `${ORIGIN}/${pretty(p.file)}`) problems.push(`${p.file}: canonical ${canonical.join(', ') || 'missing'}`);
     const [first, ...rest] = p.file.split('/');
     const name = LANGS.includes(first) ? rest.join('/') : p.file;
-    const expected = [['en', name], ...LANGS.map((l) => [l, `${l}/${name}`]), ['x-default', name]]
+    const expected = (KRAKOW.test(name) ? (notice(p.file) ? [] : [['pl', p.file]]) : [['en', name], ...LANGS.map((l) => [l, `${l}/${name}`]), ['x-default', name]])
       .map(([lang, f]) => `${lang} ${ORIGIN}/${pretty(f)}`).sort();
     const actual = links('alternate').filter((el) => el.attrs.has('hreflang')).map((el) => `${el.attrs.get('hreflang')} ${el.attrs.get('href')}`).sort();
     if (actual.join('\n') !== expected.join('\n')) problems.push(`${p.file}: language links are ${actual.join(' | ') || 'missing'}`);
@@ -147,23 +151,37 @@ test('structured data is valid JSON', () => {
   report(problems);
 });
 
-test('only the 404 page is noindex, in its HTML and in _headers for the live address', () => {
+test('only the 404 page and the Kraków notices are noindex, in its HTML and in _headers for the live address', () => {
   const hidden = /\b(noindex|none)\b/i;
   const tagged = pages.filter((p) => p.elements.some((el) => el.name === 'meta'
     && /^(robots|googlebot(-news)?|bingbot)$/i.test(el.attrs.get('name') || '') && hidden.test(el.attrs.get('content') || '')));
-  assert.deepEqual(tagged.map((p) => p.file), ['404.html']);
+  assert.deepEqual(tagged.map((p) => p.file), pages.map((p) => p.file).filter((f) => f === '404.html' || notice(f)));
   const headers = read('_headers');
   report(content.filter((p) => headersFor(headers, p.base).some((h) => /^x-robots-tag\s*:/i.test(h) && hidden.test(h.slice(h.indexOf(':') + 1))))
     .map((p) => `${p.file}: noindex from _headers`));
 });
 
-test('data-krakow is off in the HTML', () => {
+test('Kraków: no claim of stock, delivery or a webshop; other languages do not mention it', () => {
+  const result = spawnSync(process.execPath, [path.join(root, 'cloudflare', 'test', 'krakow-check.mjs'), out], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stdout.slice(-3000));
+  // phrases that said there is stock or delivery in Kraków now (the pages that name Kraków are the Polish ones)
+  const claims = /magazyn\w* w Krakowie|Magazyn Kraków|z Krakowa|w Miami, Amsterdamie i Krakowie|Sklep Kraków|Amsterdam · Kraków/i;
+  report(pages.filter((p) => claims.test(read(p.file))).map((p) => `${p.file}: ${read(p.file).match(claims)[0]}`));
+  assert.doesNotMatch(read('assets/i18n.js'), claims);
+  assert.doesNotMatch(read('llms.txt'), /krak[oó]w/i);
+  for (const [url] of read('llms.txt').matchAll(/https:\/\/www\.welyflor\.com[^)\s]*/g)) assert.ok(exists(new URL(url).pathname), `llms.txt: ${url}`);
+});
+
+test('old addresses go to a page about the same thing', () => {
+  const rules = new Map(read('_redirects').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(' ')));
+  for (const from of ['/become-a-distributor', '/become-a-distributor/']) assert.equal(rules.get(from), '/roses-for-wholesalers');
+  assert.ok(files.has('contact.html') && !rules.has('/contact') && !rules.has('/contact/')); // Pages: /contact/ -> /contact
+  assert.equal(rules.get('/en/'), '/');
+});
+
+test('Trade buttons have their real address in the HTML', () => {
   const problems = [];
-  for (const p of pages) {
-    const values = p.elements.filter((el) => el.attrs.has('data-krakow')).map((el) => `${el.name}=${el.attrs.get('data-krakow')}`);
-    if (values.some((v) => !v.endsWith('=off'))) problems.push(`${p.file}: ${values.join(', ')}`);
-    if (p.file !== '404.html' && !values.includes('html=off')) problems.push(`${p.file}: <html> has no data-krakow="off"`);
-  }
+  for (const p of pages) for (const el of p.elements) if (el.attrs.get('data-shop') === 'trade' && el.attrs.get('href') !== 'https://trade.welyflor.com/') problems.push(`${p.file}: ${el.attrs.get('href')}`);
   report(problems);
 });
 

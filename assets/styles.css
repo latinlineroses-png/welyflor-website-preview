@@ -477,7 +477,7 @@ html[data-krakow="on"] .markets { grid-template-columns: repeat(4, 1fr); }
 .cat-grid .var { background: none; box-shadow: none; border-radius: 0; align-items: center; text-align: center; transition: transform .25s ease; }
 .cat-grid .var:hover { transform: translateY(-3px); box-shadow: none; }
 .cat-grid .var img { width: 128px; height: 128px; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(31,26,36,.10); transition: opacity .45s ease, box-shadow .25s ease; }
-/* fade-in only in the catalog, where assets/catalog-page.js adds .ok; without that script the photos stayed invisible */
+/* fade-in only in the catalog (assets/catalog-page.js adds .ok); elsewhere the photos would stay invisible */
 #grid .var img { opacity: 0; }
 #grid .var img.ok { opacity: 1; }
 .cat-grid .var:hover img { box-shadow: 0 10px 26px rgba(31,26,36,.18); }
